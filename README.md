@@ -5,7 +5,7 @@ ready-to-use files for [Kanata](https://github.com/jtroo/kanata) (`.kbd`, Window
 [AutoHotkey v2](https://www.autohotkey.com/) (`.ahk`, Windows), and tells you which program to install,
 with a direct download link.
 
-**➡ Open the app: <https://qua-9-9-1.github.io/win-media-hotkeys-remapper/>** (English and French)
+**➡ Open the app: <https://qua-9-9-1.github.io/web-hotkeys-remapper/>** (English and French)
 
 Example: get back the `Fn + F10/F11/F12` keys (previous / play-pause / next) of a Dell KB216 on a
 Logitech K120, which has no Fn key, by using `Caps Lock` as a virtual Fn key.
@@ -26,8 +26,8 @@ use it on another computer. Nothing is sent to a server.
 
 ## Missing keyboard or wrong shortcut?
 
-[Request a keyboard](https://github.com/Qua-9-9-1/win-media-hotkeys-remapper/issues/new?template=new-keyboard.yml)
-or [report an error](https://github.com/Qua-9-9-1/win-media-hotkeys-remapper/issues/new?template=profile-error.yml).
+[Request a keyboard](https://github.com/Qua-9-9-1/web-hotkeys-remapper/issues/new?template=new-keyboard.yml)
+or [report an error](https://github.com/Qua-9-9-1/web-hotkeys-remapper/issues/new?template=profile-error.yml).
 The same links are available in the app, prefilled with your keyboard. A link to the manufacturer's manual
 or a photo of the keyboard helps a lot.
 

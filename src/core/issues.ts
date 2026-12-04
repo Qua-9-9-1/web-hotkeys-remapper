@@ -1,7 +1,7 @@
 import type { KeyboardProfile } from '../types/keyboard';
 import { tr } from '../i18n/lang';
 
-export const REPO_URL = 'https://github.com/Qua-9-9-1/win-media-hotkeys-remapper';
+export const REPO_URL = 'https://github.com/Qua-9-9-1/web-hotkeys-remapper';
 
 /** Link to a GitHub issue form, with fields prefilled through query parameters (field ids of .github/ISSUE_TEMPLATE). */
 function issueFormUrl(template: string, fields: Record<string, string | undefined>): string {
