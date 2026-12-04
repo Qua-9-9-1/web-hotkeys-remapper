@@ -103,7 +103,7 @@ export interface SourceLink {
   url: string;
 }
 
-/** Raw keyboard profile, as written in `src/data/keyboards/*.json`. */
+/** Raw keyboard profile, as written in `src/data/keyboards/<vendor>/<id>.json`. */
 export interface KeyboardProfileDefinition {
   id: string;
   name: string;

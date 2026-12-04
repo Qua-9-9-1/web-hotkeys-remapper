@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getProfile, KEYBOARDS } from '.';
+import { GENERIC_VENDOR, getProfile, KEYBOARDS, PROFILE_FILES } from '.';
 import { getAction } from '../actions';
 import { KEY_CODES } from '../../core/keycodes';
 import { buildGeometry } from '../../core/geometry';
@@ -21,6 +21,15 @@ describe('keyboard profiles', () => {
     for (const a of p.keys)
       for (const b of p.keys)
         if (a !== b && a.y === b.y) expect(a.x + a.w <= b.x + 1e-9 || b.x + b.w <= a.x + 1e-9, `${a.id}/${b.id}`).toBe(true);
+  });
+
+  it('stores each profile as <vendor>/<id>.json', () => {
+    const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+    const folderFor = (vendor: string) => (vendor === GENERIC_VENDOR ? 'generic' : slug(vendor));
+    for (const [path, def] of Object.entries(PROFILE_FILES)) {
+      expect(path).toBe(`./${folderFor(def.vendor)}/${def.id}.json`);
+    }
+    expect(new Set(KEYBOARDS.map((k) => k.id)).size).toBe(KEYBOARDS.length);
   });
 
   it('builds the standard templates', () => {

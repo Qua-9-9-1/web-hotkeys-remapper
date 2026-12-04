@@ -25,7 +25,7 @@ Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 src/
 ├── types/                  Modèle de données (clavier, actions, configuration)
 ├── data/
-│   ├── keyboards/*.json    Profils matériels (1 fichier = 1 clavier, chargés automatiquement)
+│   ├── keyboards/<marque>/*.json  Profils matériels (1 fichier = 1 clavier, chargés automatiquement)
 │   └── actions.ts          Bibliothèque d'actions + sorties Kanata / AHK
 ├── core/
 │   ├── keycodes.ts         Touche physique → nom Kanata / scan code AHK
@@ -43,7 +43,8 @@ les fichiers générés indépendants de la disposition (AZERTY, QWERTY…).
 
 ## Ajouter un clavier
 
-Créez `src/data/keyboards/<id>.json` :
+Créez `src/data/keyboards/<marque>/<id>.json`, où `<marque>` est le nom du fabricant en minuscules sans
+espace (`generic` pour les gabarits génériques) et `<id>` l'identifiant du profil (vérifié par les tests) :
 
 ```json
 {
