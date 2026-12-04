@@ -1,0 +1,33 @@
+{
+  "id": "steelseries-apex-3-fr",
+  "name": "SteelSeries Apex 3",
+  "vendor": "SteelSeries",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "fullsize",
+    "standard": "ISO",
+    "rightOfAltGr": "Fn",
+    "extraKeys": [
+      { "id": "MediaPlayPause", "x": 18.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeMute", "x": 19.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeDown", "x": 20.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeUp", "x": 21.5, "y": 0, "w": 1 }
+    ]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "base", "key": "MediaPlayPause", "action": "media.playPause" },
+    { "layer": "base", "key": "AudioVolumeMute", "action": "media.mute" },
+    { "layer": "base", "key": "AudioVolumeDown", "action": "media.volDown" },
+    { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" },
+    { "layer": "fn", "key": "F10", "action": "hw.macroRecord" },
+    { "layer": "fn", "key": "F11", "action": "sys.backlightDown" },
+    { "layer": "fn", "key": "F12", "action": "sys.backlightUp" }
+  ],
+  "sources": [
+    { "label": "Guide d'information produit SteelSeries Apex 3", "url": "https://www.mediaexpert.pl/products/files/69/6999910/instrukcja-obslugi-STEELSERIES-Apex-3-TKL.pdf" },
+    { "label": "Raccourcis Apex (F9-F12, source tierce)", "url": "https://defkey.com/steelseries-apex-pro-shortcuts" }
+  ],
+  "confidence": "medium",
+  "notes": "Fonctions officielles ; positions estimées. Bouton multimédia : 1 appui = lecture/pause, 2 = piste suivante, 3 = piste précédente. Molette (rotation = volume, appui = muet) représentée par trois touches. Touche SteelSeries + F9 fait défiler les profils (F9-F12 repris de l'Apex Pro)."
+}

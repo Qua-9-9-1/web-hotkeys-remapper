@@ -1,0 +1,36 @@
+{
+  "id": "corsair-k70-core-fr",
+  "name": "Corsair K70 CORE",
+  "vendor": "Corsair",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "fullsize",
+    "standard": "ISO",
+    "rightOfAltGr": "Fn",
+    "extraKeys": [
+      { "id": "MediaPlayPause", "x": 18.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeMute", "x": 19.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeDown", "x": 20.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeUp", "x": 21.5, "y": 0, "w": 1 }
+    ]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "base", "key": "MediaPlayPause", "action": "media.playPause" },
+    { "layer": "base", "key": "AudioVolumeMute", "action": "media.mute" },
+    { "layer": "base", "key": "AudioVolumeDown", "action": "media.volDown" },
+    { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" },
+    { "layer": "fn", "key": "F1", "action": "hw.winLock" },
+    { "layer": "fn", "key": "F3", "action": "sys.backlightDown" },
+    { "layer": "fn", "key": "F4", "action": "sys.backlightUp" },
+    { "layer": "fn", "key": "F5", "action": "media.stop" },
+    { "layer": "fn", "key": "F6", "action": "media.prev" },
+    { "layer": "fn", "key": "F7", "action": "media.playPause" },
+    { "layer": "fn", "key": "F8", "action": "media.next" }
+  ],
+  "sources": [
+    { "label": "Corsair : manuel K70 CORE", "url": "https://www.corsair.com/ww/en/explorer/gamer/keyboards/k70-core/" }
+  ],
+  "confidence": "medium",
+  "notes": "Fonctions officielles ; emplacement du bouton multimédia et de la molette estimé. La molette (rotation = volume, appui = muet) est représentée par trois touches et change de mode avec Fn + F12. Fn + F2 fait défiler les profils. Version TKL : Win Lock passe sur Fn + F9."
+}

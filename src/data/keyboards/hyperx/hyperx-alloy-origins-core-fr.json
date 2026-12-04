@@ -1,0 +1,28 @@
+{
+  "id": "hyperx-alloy-origins-core-fr",
+  "name": "HyperX Alloy Origins Core",
+  "vendor": "HyperX",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "tkl",
+    "standard": "ISO",
+    "rightOfAltGr": "Fn"
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "fn", "key": "F6", "action": "media.prev" },
+    { "layer": "fn", "key": "F7", "action": "media.playPause" },
+    { "layer": "fn", "key": "F8", "action": "media.next" },
+    { "layer": "fn", "key": "F9", "action": "media.mute" },
+    { "layer": "fn", "key": "F10", "action": "media.volDown" },
+    { "layer": "fn", "key": "F11", "action": "media.volUp" },
+    { "layer": "fn", "key": "F12", "action": "hw.gamingMode" },
+    { "layer": "fn", "key": "ArrowUp", "action": "sys.backlightUp" },
+    { "layer": "fn", "key": "ArrowDown", "action": "sys.backlightDown" }
+  ],
+  "sources": [
+    { "label": "Manuel HyperX Alloy Origins Core", "url": "https://media.kingston.com/support/downloads/Alloy_Origins_Core_user_manual.pdf" }
+  ],
+  "confidence": "high",
+  "notes": "Fn + F1 / F2 / F3 sélectionnent les profils de la mémoire interne. Le mode jeu (Fn + F12) désactive la touche Windows. La version 100 % (Alloy Origins) utilise les mêmes combinaisons."
+}
