@@ -14,7 +14,7 @@ body:
     id: hid
     attributes:
       label: Identifiant USB (facultatif)
-      description: Affiché par le bouton « Détecter (USB) » de l'app, au format 046d:c31c.
+      description: Affiché par le bouton « Détecter (USB) » de l'app, au format 0x046d:0xc31c.
   - type: input
     id: layout
     attributes:
