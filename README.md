@@ -5,20 +5,44 @@ et générer des fichiers prêts à l'emploi pour [Kanata](https://github.com/jt
 macOS et Linux) et [AutoHotkey v2](https://www.autohotkey.com/) (`.ahk`, Windows). L'app indique quel
 programme installer pour le système choisi, avec un lien de téléchargement direct.
 
+**➡ Utiliser l'app : <https://qua-9-9-1.github.io/win-media-hotkeys-remapper/>**
+
 Exemple : retrouver les touches `Fn + F10/F11/F12` (Précédent / Lecture-Pause / Suivant) d'un Dell KB216
 sur un Logitech K120 qui n'a pas de touche Fn, en utilisant `Verr. Maj` comme touche Fn virtuelle.
+
+## Comment ça marche
+
+1. **Choisissez votre clavier** dans la liste (une trentaine de modèles Logitech, Dell, Corsair, Razer,
+   Keychron, Apple…, plus des gabarits génériques 100 %, TKL, 75 %) ou détectez-le en USB (Chrome/Edge).
+   Ses raccourcis d'usine s'affichent en ambre.
+2. **Assignez des actions** : cliquez une touche puis une action (multimédia, onglets, verrouillage,
+   calculatrice…), ou glissez-déposez. Une touche peu utilisée, comme `Verr. Maj`, peut servir de touche Fn
+   virtuelle pour créer une deuxième couche. Vous pouvez aussi importer les raccourcis d'un autre clavier.
+3. **Téléchargez le fichier** pour votre système et installez le programme indiqué juste en dessous
+   (Kanata ou AutoHotkey), avec le guide pas à pas.
+
+La configuration est enregistrée dans le navigateur et peut être exportée en `.json` pour la sauvegarder ou
+la reprendre sur un autre ordinateur. Rien n'est envoyé sur un serveur.
+
+**Votre clavier manque ou un raccourci est faux ?**
+[Proposez-le](https://github.com/Qua-9-9-1/win-media-hotkeys-remapper/issues/new?template=new-keyboard.yml)
+ou [signalez l'erreur](https://github.com/Qua-9-9-1/win-media-hotkeys-remapper/issues/new?template=profile-error.yml)
+— les liens sont aussi dans l'app, pré-remplis avec votre clavier.
 
 ## Développement
 
 ```bash
 npm install
 npm run dev      # serveur de dev
-npm test         # tests des générateurs
+npm test         # tests (générateurs, profils, configuration)
 npm run build    # build statique dans dist/
 ```
 
 Le déploiement sur GitHub Pages est automatique à chaque push sur `main`
 (`.github/workflows/deploy.yml`). Activez *Settings → Pages → Source : GitHub Actions* sur le dépôt.
+Avant le build, la CI génère des fichiers couvrant toutes les actions et toutes les touches de chaque
+clavier (`scripts/kanata-samples.test.ts`) et les fait valider par la dernière version de Kanata
+(`kanata --check`).
 
 ## Architecture
 
@@ -78,3 +102,7 @@ espace (`generic` pour les gabarits génériques) et `<id>` l'identifiant du pro
   technique du fabricant en priorité. `confidence` vaut `high` (documentation officielle), `medium` (fonctions
   officielles, positions estimées) ou `low` (sources tierces).
 - Les touches propriétaires sans code standard (Easy-Switch, macro G1-G6…) sont affichées mais jamais remappables.
+
+## Licence
+
+[MIT](LICENSE).
