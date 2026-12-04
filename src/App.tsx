@@ -14,6 +14,7 @@ import { ActionLibrary } from './components/ActionLibrary';
 import { MigrationPanel } from './components/MigrationPanel';
 import { CodePreview, type ExportFormat } from './components/CodePreview';
 import { HelpModal } from './components/HelpModal';
+import { ConfigFileButtons } from './components/ConfigFileButtons';
 import { DetectionBar, type LayoutSource } from './components/DetectionBar';
 import { NativeShortcuts } from './components/NativeShortcuts';
 import { Button } from './components/ui';
@@ -126,9 +127,16 @@ export default function App() {
               Recréez vos raccourcis sur n'importe quel clavier · export Kanata & AutoHotkey v2 · 100 % dans le navigateur
             </p>
           </div>
+          <div className="ml-auto" />
+          <ConfigFileButtons
+            config={config}
+            onImport={(c) => {
+              dispatch({ type: 'replace', config: c });
+              setSelectedKey(null);
+            }}
+          />
           <Button
             variant="ghost"
-            className="ml-auto"
             onClick={() => {
               if (confirm('Effacer toute la configuration ?')) {
                 dispatch({ type: 'replace', config: { ...initialConfig(config.targetOs), profileId: config.profileId } });

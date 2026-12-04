@@ -1,7 +1,9 @@
 import type { TargetOs } from '../types/actions';
-import type { RemapConfig } from '../types/config';
+import type { LayerMapping, RemapConfig } from '../types/config';
 import type { KeyId, LayerId, LayoutId } from '../types/keyboard';
 import { DEFAULT_PROFILE_ID, KEYBOARDS } from '../data/keyboards';
+import { getAction } from '../data/actions';
+import { KEY_CODES } from '../core/keycodes';
 import { LAYOUT_IDS } from '../core/layouts';
 import { isTargetOs } from '../core/platforms';
 
@@ -80,24 +82,63 @@ export function configReducer(state: RemapConfig, action: ConfigAction): RemapCo
 
 const STORAGE_KEY = 'keyboard-remapper:config:v1';
 
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/** Keeps only known keys mapped to known actions. */
+function cleanLayer(raw: unknown): LayerMapping {
+  if (!isRecord(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw).filter(([key, action]) => KEY_CODES[key] && typeof action === 'string' && getAction(action)),
+  ) as LayerMapping;
+}
+
+/**
+ * Turns untrusted data (localStorage, imported file) into a valid config:
+ * unknown fields are dropped and invalid values fall back to defaults.
+ */
+export function sanitizeConfig(raw: unknown, fallbackOs: TargetOs): RemapConfig {
+  const base = initialConfig(fallbackOs);
+  if (!isRecord(raw)) return base;
+  const layers = isRecord(raw.layers) ? raw.layers : {};
+  const fnTrigger = typeof raw.fnTrigger === 'string' && KEY_CODES[raw.fnTrigger] ? raw.fnTrigger : null;
+  return {
+    profileId: KEYBOARDS.some((k) => k.id === raw.profileId) ? (raw.profileId as string) : base.profileId,
+    targetOs: isTargetOs(raw.targetOs) ? raw.targetOs : base.targetOs,
+    layout: raw.layout === 'auto' || LAYOUT_IDS.includes(raw.layout as LayoutId) ? (raw.layout as LayoutId | 'auto') : 'auto',
+    fnTrigger,
+    fnTapPassthrough: typeof raw.fnTapPassthrough === 'boolean' ? raw.fnTapPassthrough : base.fnTapPassthrough,
+    layers: { base: cleanLayer(layers.base), fn: cleanLayer(layers.fn) },
+  };
+}
+
 export function loadConfig(fallbackOs: TargetOs): RemapConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return initialConfig(fallbackOs);
-    const parsed = JSON.parse(raw) as Partial<RemapConfig>;
-    const base = initialConfig(fallbackOs);
-    const merged: RemapConfig = {
-      ...base,
-      ...parsed,
-      layers: { base: parsed.layers?.base ?? {}, fn: parsed.layers?.fn ?? {} },
-    };
-    if (!KEYBOARDS.some((k) => k.id === merged.profileId)) merged.profileId = base.profileId;
-    if (merged.layout !== 'auto' && !LAYOUT_IDS.includes(merged.layout)) merged.layout = 'auto';
-    if (!isTargetOs(merged.targetOs)) merged.targetOs = base.targetOs;
-    return merged;
+    return raw ? sanitizeConfig(JSON.parse(raw), fallbackOs) : initialConfig(fallbackOs);
   } catch {
     return initialConfig(fallbackOs);
   }
+}
+
+// ── Export / import as a .json file ────────────────────────────────────
+const FILE_MARKER = 'keyboard-remapper';
+
+export function exportConfigFile(config: RemapConfig): string {
+  return JSON.stringify({ app: FILE_MARKER, version: 1, config }, null, 2);
+}
+
+/** Parses an exported file. Throws a user-facing message when the file is not one of ours. */
+export function importConfigFile(text: string, fallbackOs: TargetOs): RemapConfig {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("Ce fichier n'est pas un JSON valide.");
+  }
+  if (!isRecord(data) || data.app !== FILE_MARKER || !isRecord(data.config)) {
+    throw new Error("Ce fichier n'est pas une configuration exportée par Keyboard Remapper.");
+  }
+  return sanitizeConfig(data.config, fallbackOs);
 }
 
 export function saveConfig(config: RemapConfig): void {
