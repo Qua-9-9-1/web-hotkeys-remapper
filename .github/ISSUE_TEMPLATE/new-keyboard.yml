@@ -1,34 +1,34 @@
-name: Ajouter un clavier
-description: Proposer un modèle de clavier absent de la liste.
-title: "[Clavier] "
+name: Add a keyboard / Ajouter un clavier
+description: Request a keyboard model that is missing from the list. / Proposer un modèle de clavier absent de la liste.
+title: "[Keyboard] "
 labels: [keyboard]
 body:
   - type: input
     id: model
     attributes:
-      label: Modèle
-      description: Marque et référence exactes (ex. Logitech K120, Dell KB216).
+      label: Model / Modèle
+      description: Exact brand and model (e.g. Logitech K120, Dell KB216). / Marque et référence exactes.
     validations:
       required: true
   - type: input
     id: hid
     attributes:
-      label: Identifiant USB (facultatif)
-      description: Affiché par le bouton « Détecter (USB) » de l'app, au format 0x046d:0xc31c.
+      label: USB id (optional) / Identifiant USB (facultatif)
+      description: Shown by the app's “Detect (USB)” button, as 0x046d:0xc31c. / Affiché par le bouton « Détecter (USB) » de l'app.
   - type: input
     id: layout
     attributes:
-      label: Disposition
-      description: AZERTY français, QWERTY US, QWERTZ…
+      label: Layout / Disposition
+      description: French AZERTY, US QWERTY, German QWERTZ… / AZERTY français, QWERTY US, QWERTZ allemand…
   - type: textarea
     id: shortcuts
     attributes:
-      label: Touches spéciales et raccourcis Fn
-      description: Ce que fait chaque touche multimédia ou combinaison Fn (ex. Fn + F10 = piste précédente).
+      label: Special keys and Fn shortcuts / Touches spéciales et raccourcis Fn
+      description: What each media key or Fn combination does (e.g. Fn + F10 = previous track). / Ce que fait chaque touche multimédia ou combinaison Fn.
     validations:
       required: true
   - type: textarea
     id: sources
     attributes:
-      label: Sources et photo
-      description: Lien vers le manuel ou la fiche du fabricant, et/ou photo du clavier (glisser-déposer ici).
+      label: Sources and photo / Sources et photo
+      description: Link to the manufacturer's manual or data sheet, and/or a photo of the keyboard (drag and drop here). / Lien vers le manuel ou la fiche du fabricant, et/ou photo du clavier.

@@ -1,24 +1,24 @@
-name: Signaler une erreur sur un clavier
-description: Une touche, une position ou un raccourci natif est faux.
-title: "[Erreur] "
+name: Report a keyboard error / Signaler une erreur sur un clavier
+description: A key, a position or a built-in shortcut is wrong. / Une touche, une position ou un raccourci natif est faux.
+title: "[Profile error] "
 labels: [keyboard, bug]
 body:
   - type: input
     id: profile
     attributes:
-      label: Profil concerné
-      description: Identifiant du profil (rempli automatiquement depuis l'app).
+      label: Keyboard profile / Profil concerné
+      description: Profile id (filled in automatically from the app). / Identifiant du profil (rempli automatiquement depuis l'app).
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
-      label: Ce qui est faux
-      description: Ce que l'app affiche, et ce que fait réellement le clavier.
+      label: What is wrong / Ce qui est faux
+      description: What the app shows, and what the keyboard actually does. / Ce que l'app affiche, et ce que fait réellement le clavier.
     validations:
       required: true
   - type: textarea
     id: sources
     attributes:
-      label: Sources et photo
-      description: Manuel, fiche du fabricant ou photo qui montre le bon comportement.
+      label: Sources and photo / Sources et photo
+      description: Manual, manufacturer's data sheet or photo showing the correct behaviour. / Manuel, fiche du fabricant ou photo qui montre le bon comportement.
