@@ -25,6 +25,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Parses generated files with the real Kanata (latest release, the one the app links to).
+      - name: Validate generated Kanata files
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/kanata.zip" https://github.com/jtroo/kanata/releases/latest/download/linux-binaries-x64.zip
+          unzip -q "$RUNNER_TEMP/kanata.zip" -d "$RUNNER_TEMP/kanata"
+          kanata=$(find "$RUNNER_TEMP/kanata" -type f -name '*cmd_allowed*' | head -n 1)
+          chmod +x "$kanata"
+          KANATA_SAMPLES_DIR="$RUNNER_TEMP/samples" npx vitest run scripts/kanata-samples.test.ts
+          for cfg in "$RUNNER_TEMP"/samples/*.kbd; do
+            echo "::group::$(basename "$cfg")"
+            "$kanata" --check --cfg "$cfg"
+            echo "::endgroup::"
+          done
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
