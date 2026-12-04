@@ -1,0 +1,32 @@
+{
+  "id": "apple-magic-keyboard-fr",
+  "name": "Apple Magic Keyboard (sous Windows)",
+  "vendor": "Apple",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "75",
+    "standard": "ISO",
+    "leftMods": ["Fn", "ControlLeft", "AltLeft", "MetaLeft"],
+    "rightMods": ["MetaRight", "AltRight"],
+    "omit": ["PrintScreen", "Insert", "Delete", "Home", "PageUp", "PageDown", "End"],
+    "extraKeys": [{ "id": "EjectKey", "x": 13, "y": 0, "w": 1 }]
+  },
+  "hasFnKey": true,
+  "hid": [{ "vendorId": "0x05ac", "productId": "0x0267" }],
+  "nativeShortcuts": [
+    { "layer": "base", "key": "F1", "action": "sys.brightnessDown" },
+    { "layer": "base", "key": "F2", "action": "sys.brightnessUp" },
+    { "layer": "base", "key": "F7", "action": "media.prev" },
+    { "layer": "base", "key": "F8", "action": "media.playPause" },
+    { "layer": "base", "key": "F9", "action": "media.next" },
+    { "layer": "base", "key": "F10", "action": "media.mute" },
+    { "layer": "base", "key": "F11", "action": "media.volDown" },
+    { "layer": "base", "key": "F12", "action": "media.volUp" }
+  ],
+  "sources": [
+    { "label": "Apple : touches de fonction sous Boot Camp", "url": "https://support.apple.com/guide/bootcamp-control-panel/bcmp423a8bcd/mac" },
+    { "label": "Apple : utiliser un clavier Apple sous Windows", "url": "https://support.apple.com/en-us/HT1167" }
+  ],
+  "confidence": "medium",
+  "notes": "Modèle compact sans pavé numérique. Cmd = Windows, Option = Alt, Option droite = Alt Gr. Les fonctions multimédia de la rangée F n'existent qu'avec les pilotes Boot Camp (Mac Intel). Sur un PC ordinaire, la rangée F envoie F1-F12 et la touche Fn est inopérante : utilisez une touche Fn virtuelle pour recréer le multimédia."
+}

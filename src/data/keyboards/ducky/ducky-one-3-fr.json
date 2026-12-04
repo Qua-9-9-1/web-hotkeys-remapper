@@ -1,0 +1,20 @@
+{
+  "id": "ducky-one-3-fr",
+  "name": "Ducky One 3 (100 %)",
+  "vendor": "Ducky",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "fullsize",
+    "standard": "ISO",
+    "rightMods": ["AltRight", "MetaRight", "Fn", "ControlRight"]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "fn", "key": "F10", "action": "sys.backlight" }
+  ],
+  "sources": [
+    { "label": "Manuel Ducky One 3 / One 3 TKL", "url": "https://cdn.shopify.com/s/files/1/0835/9706/6540/files/One_3___One_3_TKL_Manual_4-26-24.pdf" }
+  ],
+  "confidence": "high",
+  "notes": "Aucune touche multimédia d'usine : le multimédia (Fn + Windows + A…L) doit d'abord être enregistré en macro, une touche Fn virtuelle est donc souvent plus simple. Fn + F5 / F6 / F7 règlent le rouge, le vert et le bleu, Fn + F11 / F12 les zones CM1 / CM2. Verrouillage Windows : Fn + Alt + Windows (3 s) si le DIP 1 est sur ON. Le DIP 4 transforme Windows droite en Menu."
+}
