@@ -1,0 +1,43 @@
+{
+  "id": "logitech-g915-tkl-fr",
+  "name": "Logitech G915 / G913 TKL",
+  "vendor": "Logitech",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "tkl",
+    "standard": "ISO",
+    "rightOfAltGr": "Fn",
+    "offsetY": 1.25,
+    "extraKeys": [
+      { "id": "ConnectKey", "x": 1, "y": 0, "w": 1 },
+      { "id": "BluetoothKey", "x": 2, "y": 0, "w": 1 },
+      { "id": "GameModeKey", "x": 7.5, "y": 0, "w": 1 },
+      { "id": "BacklightKey", "x": 8.5, "y": 0, "w": 1 },
+      { "id": "MediaTrackPrevious", "x": 13.25, "y": 0, "w": 1 },
+      { "id": "MediaPlayPause", "x": 14.25, "y": 0, "w": 1 },
+      { "id": "MediaTrackNext", "x": 15.25, "y": 0, "w": 1 },
+      { "id": "AudioVolumeMute", "x": 16.25, "y": 0, "w": 1 },
+      { "id": "AudioVolumeDown", "x": 17.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeUp", "x": 18.5, "y": 0, "w": 1 }
+    ]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "base", "key": "ConnectKey", "action": "hw.connect" },
+    { "layer": "base", "key": "BluetoothKey", "action": "hw.connect" },
+    { "layer": "base", "key": "GameModeKey", "action": "hw.gamingMode" },
+    { "layer": "base", "key": "BacklightKey", "action": "sys.backlight" },
+    { "layer": "base", "key": "MediaTrackPrevious", "action": "media.prev" },
+    { "layer": "base", "key": "MediaPlayPause", "action": "media.playPause" },
+    { "layer": "base", "key": "MediaTrackNext", "action": "media.next" },
+    { "layer": "base", "key": "AudioVolumeMute", "action": "media.mute" },
+    { "layer": "base", "key": "AudioVolumeDown", "action": "media.volDown" },
+    { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" }
+  ],
+  "sources": [
+    { "label": "Guide d'installation G913 / G915 TKL", "url": "https://www.logitech.com/assets/65920/3/g915-g913-tkl-qsg.pdf" },
+    { "label": "Page produit G915 TKL", "url": "https://logitechg.com/en-sa/products/gaming-keyboards/g915-tkl-wireless.html" }
+  ],
+  "confidence": "high",
+  "notes": "Molette de volume représentée par Volume − / Volume +. Le mode jeu désactive Windows et Menu. Les effets lumineux intégrés s'obtiennent avec Luminosité + 1…0. Les touches Fn sont réglables dans G HUB."
+}

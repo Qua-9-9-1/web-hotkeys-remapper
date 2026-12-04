@@ -1,0 +1,42 @@
+{
+  "id": "logitech-g-pro-x-tkl-fr",
+  "name": "Logitech G PRO X TKL",
+  "vendor": "Logitech",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "tkl",
+    "standard": "ISO",
+    "rightOfAltGr": "Fn",
+    "offsetY": 1.25,
+    "extraKeys": [
+      { "id": "ConnectKey", "x": 1, "y": 0, "w": 1 },
+      { "id": "BluetoothKey", "x": 2, "y": 0, "w": 1 },
+      { "id": "GameModeKey", "x": 7.5, "y": 0, "w": 1 },
+      { "id": "BacklightKey", "x": 8.5, "y": 0, "w": 1 },
+      { "id": "MediaTrackPrevious", "x": 13.25, "y": 0, "w": 1 },
+      { "id": "MediaPlayPause", "x": 14.25, "y": 0, "w": 1 },
+      { "id": "MediaTrackNext", "x": 15.25, "y": 0, "w": 1 },
+      { "id": "AudioVolumeMute", "x": 16.25, "y": 0, "w": 1 },
+      { "id": "AudioVolumeDown", "x": 17.5, "y": 0, "w": 1 },
+      { "id": "AudioVolumeUp", "x": 18.5, "y": 0, "w": 1 }
+    ]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "base", "key": "ConnectKey", "action": "hw.connect" },
+    { "layer": "base", "key": "BluetoothKey", "action": "hw.connect" },
+    { "layer": "base", "key": "GameModeKey", "action": "hw.gamingMode" },
+    { "layer": "base", "key": "BacklightKey", "action": "sys.backlight" },
+    { "layer": "base", "key": "MediaTrackPrevious", "action": "media.prev" },
+    { "layer": "base", "key": "MediaPlayPause", "action": "media.playPause" },
+    { "layer": "base", "key": "MediaTrackNext", "action": "media.next" },
+    { "layer": "base", "key": "AudioVolumeMute", "action": "media.mute" },
+    { "layer": "base", "key": "AudioVolumeDown", "action": "media.volDown" },
+    { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" }
+  ],
+  "sources": [
+    { "label": "Guide d'installation G PRO X TKL", "url": "https://logitech.com/assets/70007/2/logitech_g_pro_x_web_qsg_amr.pdf" }
+  ],
+  "confidence": "medium",
+  "notes": "Fonctions officielles ; emplacement des boutons estimé (même implantation que le G915 TKL). Molette de volume représentée par Volume − / Volume +. Le mode jeu bloque Windows et Menu ; Fn + Mode jeu le verrouille. Effets lumineux : Luminosité + 1…0."
+}
