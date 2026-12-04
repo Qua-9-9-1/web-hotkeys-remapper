@@ -74,7 +74,7 @@ export function KeyCap({ k, unit, state, onSelect, onDropAction }: {
   };
 
   const title = [
-    state.legend.main || k.id,
+    state.legend.main || (k.id === 'Space' ? 'Espace' : k.id),
     k.hardwareOnly && 'Touche Fn matérielle (gérée par le clavier, non remappable)',
     state.isFnTrigger && 'Touche Fn virtuelle',
     state.custom && `Personnalisé : ${state.custom.label}`,

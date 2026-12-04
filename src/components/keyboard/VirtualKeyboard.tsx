@@ -42,6 +42,8 @@ export function VirtualKeyboard({ profile, layout, config, layer, selectedKey, p
   return (
     <div ref={ref} className="w-full overflow-x-auto pb-1">
       <div
+        role="group"
+        aria-label={`Clavier virtuel ${profile.name}, couche ${layer === 'fn' ? 'Fn' : 'principale'}`}
         className="relative mx-auto rounded-2xl bg-slate-950/80 ring-1 ring-slate-800"
         style={{
           width: profile.width * unit + unit * 0.5,
