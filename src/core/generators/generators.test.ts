@@ -39,6 +39,21 @@ describe('generateKanata', () => {
     expect(linux).toContain('(cmd gnome-calculator)');
   });
 
+  it('uses Command-based shortcuts on macOS', () => {
+    const config: RemapConfig = {
+      ...withFn(),
+      targetOs: 'macos',
+      layers: { base: {}, fn: { KeyC: 'prod.copy', KeyV: 'sys.calculator', KeyL: 'sys.lock', KeyE: 'sys.dictation' } },
+    };
+    const out = generateKanata(config, k120);
+    expect(out).toContain('Cible : macOS');
+    expect(out).toMatch(/\(deflayer fn\n.*M-c/);
+    expect(out).toContain('(cmd open -a Calculator)');
+    expect(out).toContain('C-M-q');
+    expect(out).toContain('« Dictée vocale » ignoré : pas d\'équivalent Kanata sous macOS');
+    expect(generateAhk(config, k120)).toContain('macOS ou Linux');
+  });
+
   it('skips actions without Kanata equivalent with a warning', () => {
     const config = { ...initialConfig(), layers: { base: { F5: 'media.stop', F6: 'app.mail' }, fn: {} } };
     const out = generateKanata(config, k120);

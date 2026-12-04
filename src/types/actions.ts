@@ -1,13 +1,13 @@
 import type { LucideIcon } from 'lucide-react';
 
-export type TargetOs = 'windows' | 'linux';
+export type TargetOs = 'windows' | 'macos' | 'linux';
 
 export type ActionCategory = 'media' | 'productivity' | 'system' | 'keys';
 
 /**
- * Kanata output for an action. Either a plain Kanata action string
- * (`pp`, `C-c`, `(cmd calc.exe)`...) or one string per OS (`null` = not
- * available on that OS).
+ * Kanata output for an action. Either a plain Kanata action string, valid on
+ * every OS (`pp`, `home`...), or one string per OS (`null` = not available on
+ * that OS). On macOS, Kanata's `M-` (Meta) modifier is the Command key.
  */
 export type KanataOutput = string | Record<TargetOs, string | null>;
 

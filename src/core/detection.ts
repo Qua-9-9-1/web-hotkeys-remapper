@@ -2,7 +2,7 @@ import type { TargetOs } from '../types/actions';
 import type { KeyboardProfile, LayoutId } from '../types/keyboard';
 import { matchLayout } from './layouts';
 
-export type DetectedOs = TargetOs | 'macos' | 'unknown';
+export type DetectedOs = TargetOs | 'unknown';
 
 export function detectOs(): DetectedOs {
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };

@@ -6,9 +6,11 @@ import type { KeyboardProfile } from '../types/keyboard';
 import { generateKanata } from '../core/generators/kanata';
 import { generateAhk } from '../core/generators/ahk';
 import { downloadText } from '../utils/download';
+import { OS_LABELS, TARGET_OSES, type ExportFormat } from '../core/platforms';
+import { ExportToolPanel } from './ExportToolPanel';
 import { Button, Card } from './ui';
 
-export type ExportFormat = 'kanata' | 'ahk';
+export type { ExportFormat };
 
 export function CodePreview({ profile, config, onTargetOs, onHelp }: {
   profile: KeyboardProfile;
@@ -64,24 +66,21 @@ export function CodePreview({ profile, config, onTargetOs, onHelp }: {
           {tab('kanata', 'Kanata .kbd')}
           {tab('ahk', 'AutoHotkey v2 .ahk')}
         </div>
-        {format === 'kanata' && (
-          <div className="inline-flex items-center gap-2 text-xs text-slate-400">
-            Système cible :
-            {(['windows', 'linux'] as const).map((os) => (
-              <label key={os} className="inline-flex items-center gap-1 text-slate-300">
-                <input
-                  type="radio"
-                  name="target-os"
-                  className="accent-cyan-400"
-                  checked={config.targetOs === os}
-                  onChange={() => onTargetOs(os)}
-                />
-                {os === 'windows' ? 'Windows' : 'Linux'}
-              </label>
-            ))}
-          </div>
-        )}
-        {format === 'ahk' && <span className="text-xs text-slate-400">Windows uniquement</span>}
+        <div className="inline-flex items-center gap-2 text-xs text-slate-400">
+          Système cible :
+          {TARGET_OSES.map((os) => (
+            <label key={os} className="inline-flex items-center gap-1 text-slate-300">
+              <input
+                type="radio"
+                name="target-os"
+                className="accent-cyan-400"
+                checked={config.targetOs === os}
+                onChange={() => onTargetOs(os)}
+              />
+              {OS_LABELS[os]}
+            </label>
+          ))}
+        </div>
         <div className="ml-auto flex gap-2">
           <Button onClick={copy}>
             {copied ? <Check size={15} className="text-emerald-300" /> : <Copy size={15} />}
@@ -92,6 +91,7 @@ export function CodePreview({ profile, config, onTargetOs, onHelp }: {
           </Button>
         </div>
       </div>
+      <ExportToolPanel format={format} os={config.targetOs} onFormat={setFormat} onHelp={() => onHelp(format)} />
       <pre className="max-h-96 overflow-auto rounded-lg border border-slate-800 bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-300">
         <code>{code}</code>
       </pre>

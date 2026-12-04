@@ -1,8 +1,9 @@
 # Keyboard Remapper
 
 Configurateur visuel, 100 % côté navigateur, pour recréer ses raccourcis clavier sur n'importe quel clavier
-et générer des fichiers prêts à l'emploi pour [Kanata](https://github.com/jtroo/kanata) (`.kbd`) et
-[AutoHotkey v2](https://www.autohotkey.com/) (`.ahk`).
+et générer des fichiers prêts à l'emploi pour [Kanata](https://github.com/jtroo/kanata) (`.kbd`, Windows,
+macOS et Linux) et [AutoHotkey v2](https://www.autohotkey.com/) (`.ahk`, Windows). L'app indique quel
+programme installer pour le système choisi, avec un lien de téléchargement direct.
 
 Exemple : retrouver les touches `Fn + F10/F11/F12` (Précédent / Lecture-Pause / Suivant) d'un Dell KB216
 sur un Logitech K120 qui n'a pas de touche Fn, en utilisant `Verr. Maj` comme touche Fn virtuelle.
@@ -32,6 +33,7 @@ src/
 │   ├── layouts.ts          Légendes AZERTY / QWERTY
 │   ├── geometry.ts         Génération de la géométrie (gabarit plein format ISO/ANSI)
 │   ├── detection.ts        Détection OS, disposition, WebHID
+│   ├── platforms.ts        Systèmes cibles + programme à installer et liens de téléchargement
 │   ├── migration.ts        Import des raccourcis natifs d'un autre clavier
 │   └── generators/         Générateurs .kbd et .ahk (fonctions pures, testées)
 ├── state/                  Reducer de configuration + persistance localStorage

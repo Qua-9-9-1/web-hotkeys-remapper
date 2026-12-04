@@ -3,6 +3,7 @@ import type { RemapConfig } from '../types/config';
 import type { KeyId, LayerId, LayoutId } from '../types/keyboard';
 import { DEFAULT_PROFILE_ID, KEYBOARDS } from '../data/keyboards';
 import { LAYOUT_IDS } from '../core/layouts';
+import { isTargetOs } from '../core/platforms';
 
 export type ConfigAction =
   | { type: 'setProfile'; profileId: string }
@@ -92,6 +93,7 @@ export function loadConfig(fallbackOs: TargetOs): RemapConfig {
     };
     if (!KEYBOARDS.some((k) => k.id === merged.profileId)) merged.profileId = base.profileId;
     if (merged.layout !== 'auto' && !LAYOUT_IDS.includes(merged.layout)) merged.layout = 'auto';
+    if (!isTargetOs(merged.targetOs)) merged.targetOs = base.targetOs;
     return merged;
   } catch {
     return initialConfig(fallbackOs);

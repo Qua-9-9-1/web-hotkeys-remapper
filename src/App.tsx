@@ -20,7 +20,7 @@ import { Button } from './components/ui';
 import { KEY_CODES } from './core/keycodes';
 
 const detectedOs = detectOs();
-const defaultTargetOs = detectedOs === 'linux' ? 'linux' : 'windows';
+const defaultTargetOs = detectedOs === 'unknown' ? 'windows' : detectedOs;
 
 const isTyping = (t: EventTarget | null) =>
   t instanceof HTMLElement && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName));
@@ -234,7 +234,7 @@ export default function App() {
         Aucune donnée ne quitte votre navigateur. Configuration sauvegardée localement.
       </footer>
 
-      {help && <HelpModal format={help} onClose={() => setHelp(null)} />}
+      {help && <HelpModal format={help} os={config.targetOs} onClose={() => setHelp(null)} />}
     </div>
   );
 }

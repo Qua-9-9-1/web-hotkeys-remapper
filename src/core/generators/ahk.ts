@@ -63,7 +63,7 @@ export function generateAhk(config: RemapConfig, profile: KeyboardProfile): stri
   ];
   plan.warnings.forEach((w) => lines.push(`; ⚠ ${w}`));
   if (config.targetOs !== 'windows') {
-    lines.push('; ⚠ AutoHotkey ne fonctionne que sous Windows : utilisez le fichier Kanata sous Linux.', '');
+    lines.push('; ⚠ AutoHotkey ne fonctionne que sous Windows : utilisez le fichier Kanata sous macOS ou Linux.', '');
   }
 
   const section = (title: string, maps: ResolvedMapping[]) => {

@@ -3,6 +3,7 @@ import type { RemapConfig } from '../../types/config';
 import type { KeyboardProfile, KeyId } from '../../types/keyboard';
 import { keyInfo } from '../keycodes';
 import { buildExportPlan, GENERATOR_NAME, type ResolvedMapping } from './shared';
+import { OS_LABELS } from '../platforms';
 
 const FN_ALIAS = 'fn';
 const TAP_HOLD_MS = 200;
@@ -23,7 +24,7 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
   const os = config.targetOs;
   const lines: string[] = [
     `;; Configuration Kanata générée par ${GENERATOR_NAME}`,
-    `;; Clavier : ${profile.name} (${profile.standard}) · Cible : ${os === 'windows' ? 'Windows' : 'Linux'}`,
+    `;; Clavier : ${profile.name} (${profile.standard}) · Cible : ${OS_LABELS[os]}`,
     ';; Documentation : https://github.com/jtroo/kanata',
     '',
   ];
@@ -37,7 +38,7 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
           return [];
         }
         if (out === null) {
-          warnings.push(`« ${m.action.label} » ignoré : pas d'équivalent Kanata sous ${os === 'windows' ? 'Windows' : 'Linux'}.`);
+          warnings.push(`« ${m.action.label} » ignoré : pas d'équivalent Kanata sous ${OS_LABELS[os]}.`);
           return [];
         }
         return [[m.key, out]];
@@ -68,7 +69,7 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
   if (needsCmd) {
     lines.push(
       '  ;; Requis pour lancer des programmes (verrouillage, calculatrice, veille).',
-      '  ;; Utilisez un binaire Kanata compilé avec la fonctionnalité "cmd" (ex: kanata_cmd_allowed.exe).',
+      '  ;; Utilisez la variante « cmd_allowed » du binaire Kanata (fournie dans son archive).',
       '  danger-enable-cmd yes',
     );
   }
