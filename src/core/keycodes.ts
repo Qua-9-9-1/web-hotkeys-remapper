@@ -108,6 +108,9 @@ const table: Record<KeyId, KeyCodeInfo> = {
   ShowDesktopKey: { kanata: '', ahk: '', label: '▭' },
   SearchKey: { kanata: '', ahk: '', label: '🔍' },
   LangSwitchKey: { kanata: '', ahk: '', label: 'Lang' },
+  BatteryKey: { kanata: '', ahk: '', label: '🔋' },
+  BluetoothKey: { kanata: '', ahk: '', label: 'BT' },
+  EjectKey: { kanata: '', ahk: '', label: '⏏' },
   // Kanata only knows `sleep` on Linux: treated as not interceptable to stay portable.
   Sleep: { kanata: '', ahk: 'Sleep', label: '☾' },
 };

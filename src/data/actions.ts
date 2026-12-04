@@ -57,6 +57,10 @@ import {
   Gamepad2,
   ZoomIn,
   ZoomOut,
+  Redo2,
+  Save,
+  SquareX,
+  BatteryMedium,
 } from 'lucide-react';
 import type { ActionCategory, ActionDefinition } from '../types/actions';
 
@@ -114,6 +118,14 @@ export const ACTIONS: ActionDefinition[] = [
     kanata: 'C-w', ahk: { kind: 'send', keys: '^w' } },
   { id: 'app.browserBack', category: 'productivity', label: 'Page précédente (navigateur)', short: 'Retour', icon: Undo2,
     kanata: 'A-left', ahk: { kind: 'send', keys: '{Browser_Back}' } },
+  { id: 'app.browserForward', category: 'productivity', label: 'Page suivante (navigateur)', short: 'Avant', icon: Redo2,
+    kanata: 'A-rght', ahk: { kind: 'send', keys: '{Browser_Forward}' } },
+  { id: 'prod.save', category: 'productivity', label: 'Enregistrer', short: 'Enreg.', icon: Save,
+    kanata: 'C-s', ahk: { kind: 'send', keys: '^s' } },
+  { id: 'prod.print', category: 'productivity', label: 'Imprimer', short: 'Impr.', icon: Printer,
+    kanata: 'C-p', ahk: { kind: 'send', keys: '^p' } },
+  { id: 'prod.closeDocument', category: 'productivity', label: 'Fermer le document (Ctrl+F4)', short: '× Doc', icon: SquareX,
+    kanata: 'C-f4', ahk: { kind: 'send', keys: '^{F4}' } },
   { id: 'app.browserRefresh', category: 'productivity', label: 'Actualiser la page', short: 'Actu.', icon: RotateCw,
     kanata: 'f5', ahk: { kind: 'send', keys: '{Browser_Refresh}' } },
   { id: 'app.browserHome', category: 'productivity', label: 'Navigateur (accueil)', short: 'Web', icon: House,
@@ -202,6 +214,8 @@ export const ACTIONS: ActionDefinition[] = [
     icon: Gamepad2, nativeOnly: true },
   { id: 'hw.connect', category: 'system', label: 'Connexion / appairage', short: 'Connect',
     icon: Bluetooth, nativeOnly: true },
+  { id: 'hw.batteryCheck', category: 'system', label: 'Afficher le niveau de batterie du clavier', short: 'Batt.',
+    icon: BatteryMedium, nativeOnly: true },
   { id: 'hw.printPanel', category: 'system', label: "Panneau d'impression (logiciel Logitech)", short: 'Impr.',
     icon: Printer, nativeOnly: true },
   ...[1, 2, 3].map((n): ActionDefinition => ({
