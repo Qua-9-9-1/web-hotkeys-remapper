@@ -1,0 +1,56 @@
+{
+  "id": "logitech-mk540-fr",
+  "name": "Logitech K540 / MK540 Advanced",
+  "vendor": "Logitech",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "fullsize",
+    "standard": "ISO",
+    "rightMods": ["AltRight", "Fn", "ControlRight"],
+    "offsetY": 1.25,
+    "extraKeys": [
+      { "id": "MediaTrackPrevious", "x": 4, "y": 0, "w": 1 },
+      { "id": "MediaPlayPause", "x": 5, "y": 0, "w": 1 },
+      { "id": "MediaTrackNext", "x": 6, "y": 0, "w": 1 },
+      { "id": "AudioVolumeMute", "x": 13, "y": 0, "w": 1 },
+      { "id": "AudioVolumeDown", "x": 14, "y": 0, "w": 1 },
+      { "id": "AudioVolumeUp", "x": 15, "y": 0, "w": 1 },
+      { "id": "LaunchApp2", "x": 18.5, "y": 1.25, "w": 1 },
+      { "id": "BatteryKey", "x": 19.5, "y": 1.25, "w": 1 },
+      { "id": "PcLock", "x": 20.5, "y": 1.25, "w": 1 },
+      { "id": "BrowserHome", "x": 21.5, "y": 1.25, "w": 1 }
+    ]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "base", "key": "MediaTrackPrevious", "action": "media.prev" },
+    { "layer": "base", "key": "MediaPlayPause", "action": "media.playPause" },
+    { "layer": "base", "key": "MediaTrackNext", "action": "media.next" },
+    { "layer": "base", "key": "AudioVolumeMute", "action": "media.mute" },
+    { "layer": "base", "key": "AudioVolumeDown", "action": "media.volDown" },
+    { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" },
+    { "layer": "base", "key": "LaunchApp2", "action": "sys.calculator" },
+    { "layer": "base", "key": "BatteryKey", "action": "hw.batteryCheck" },
+    { "layer": "base", "key": "PcLock", "action": "sys.lock" },
+    { "layer": "base", "key": "BrowserHome", "action": "app.browserHome" },
+    { "layer": "fn", "key": "F1", "action": "app.browserBack" },
+    { "layer": "fn", "key": "F2", "action": "app.browserForward" },
+    { "layer": "fn", "key": "F3", "action": "prod.newTab" },
+    { "layer": "fn", "key": "F4", "action": "prod.closeDocument" },
+    { "layer": "fn", "key": "F5", "action": "app.search" },
+    { "layer": "fn", "key": "F6", "action": "prod.zoomIn" },
+    { "layer": "fn", "key": "F7", "action": "prod.zoomOut" },
+    { "layer": "fn", "key": "F8", "action": "sys.showDesktop" },
+    { "layer": "fn", "key": "F9", "action": "prod.save" },
+    { "layer": "fn", "key": "F10", "action": "prod.print" },
+    { "layer": "fn", "key": "F11", "action": "sys.settings" },
+    { "layer": "fn", "key": "F12", "action": "sys.sleep" },
+    { "layer": "fn", "key": "ControlRight", "action": "key.contextMenu" }
+  ],
+  "sources": [
+    { "label": "Guide de démarrage MK540 (copie manuals.plus)", "url": "https://manuals.plus/logitech/mk540-advanced-wireless-keyboard-and-mouse-combo-manual" },
+    { "label": "Fiche technique Logitech MK540", "url": "https://logitech.com/content/dam/logitech/en/business/pdf/mk540-advanced-wireless-combo-data-sheet.pdf" }
+  ],
+  "confidence": "medium",
+  "notes": "Fonctions officielles ; positions des boutons ronds (lecture, volume) et des 4 touches au-dessus du pavé numérique estimées d'après la photo. Fn + Ctrl droit = Menu (légende ≡). L'inversion Fn se règle dans Logi Options+."
+}

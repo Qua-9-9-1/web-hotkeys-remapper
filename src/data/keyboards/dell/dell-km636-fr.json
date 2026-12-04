@@ -1,0 +1,39 @@
+{
+  "id": "dell-km636-fr",
+  "name": "Dell KM636 (WK636)",
+  "vendor": "Dell",
+  "layout": "fr-azerty",
+  "geometry": {
+    "template": "fullsize",
+    "standard": "ISO",
+    "leftMods": ["ControlLeft", "FnLeft", "MetaLeft", "AltLeft"],
+    "rightOfAltGr": "Fn",
+    "omit": ["PrintScreen", "ScrollLock", "Pause"],
+    "extraKeys": [
+      { "id": "AudioVolumeMute", "x": 15.25, "y": 0, "w": 1 },
+      { "id": "AudioVolumeDown", "x": 16.25, "y": 0, "w": 1 },
+      { "id": "AudioVolumeUp", "x": 17.25, "y": 0, "w": 1 }
+    ]
+  },
+  "hasFnKey": true,
+  "nativeShortcuts": [
+    { "layer": "base", "key": "AudioVolumeMute", "action": "media.mute" },
+    { "layer": "base", "key": "AudioVolumeDown", "action": "media.volDown" },
+    { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" },
+    { "layer": "fn", "key": "Escape", "action": "hw.fnLock" },
+    { "layer": "fn", "key": "F1", "action": "sys.sleep" },
+    { "layer": "fn", "key": "F9", "action": "app.search" },
+    { "layer": "fn", "key": "F10", "action": "media.prev" },
+    { "layer": "fn", "key": "F11", "action": "media.playPause" },
+    { "layer": "fn", "key": "F12", "action": "media.next" },
+    { "layer": "fn", "key": "Insert", "action": "key.printScreen" },
+    { "layer": "fn", "key": "Home", "action": "key.scrollLock" },
+    { "layer": "fn", "key": "PageUp", "action": "key.pause" }
+  ],
+  "sources": [
+    { "label": "Guide d'utilisation Dell KM636", "url": "https://dl.dell.com/manuals/all-products/esuprt_electronics/esuprt_mice_keyboards/dell-wir-kybrd-mouse-km636_User's%20Guide_en-us.pdf" },
+    { "label": "Dell : utilisation et dépannage du KM636", "url": "https://www.dell.com/support/kbdoc/000125197/dell-km636-keyboard-usage-and-troubleshooting-guide" }
+  ],
+  "confidence": "high",
+  "notes": "Clavier sans fil du combo KM636, même disposition que le KB216. Muet / Volume − / Volume + remplacent Impr. écran, Arrêt défil. et Pause, déplacées sur Fn + Inser / Origine / Pg↑. Fn + Échap verrouille les fonctions secondaires de F1, F9-F12."
+}
