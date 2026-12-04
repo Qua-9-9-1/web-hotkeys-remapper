@@ -31,6 +31,9 @@ ou [signalez l'erreur](https://github.com/Qua-9-9-1/win-media-hotkeys-remapper/i
 
 ## Développement
 
+Node.js 22.12 ou plus récent est requis (voir `.nvmrc`) : en dessous, `npm ci` n'installe pas le binaire
+natif de Vite et les tests ne démarrent pas.
+
 ```bash
 npm install
 npm run dev      # serveur de dev
