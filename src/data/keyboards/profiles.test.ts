@@ -24,13 +24,17 @@ describe('keyboard profiles', () => {
   });
 
   it('builds the standard templates', () => {
-    const count = (template: 'fullsize' | 'tkl' | '75', standard: 'ISO' | 'ANSI') =>
+    const count = (template: 'fullsize' | 'tkl' | '75' | '65' | '60', standard: 'ISO' | 'ANSI') =>
       buildGeometry({ template, standard }).length;
     expect(count('fullsize', 'ISO')).toBe(105);
     expect(count('fullsize', 'ANSI')).toBe(104);
     expect(count('tkl', 'ISO')).toBe(88);
     expect(count('tkl', 'ANSI')).toBe(87);
     expect(count('75', 'ISO')).toBe(85);
+    expect(count('65', 'ANSI')).toBe(68);
+    expect(count('65', 'ISO')).toBe(69);
+    expect(count('60', 'ANSI')).toBe(61);
+    expect(count('60', 'ISO')).toBe(62);
     expect(getProfile('dell-kb216-fr').keys.find((k) => k.id === 'Fn')?.hardwareOnly).toBe(true);
   });
 });

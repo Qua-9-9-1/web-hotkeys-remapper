@@ -17,6 +17,8 @@ const FORM_FACTOR_NAMES: Record<KeyboardProfile['formFactor'], string> = {
   fullsize: '100 %',
   tkl: 'TKL',
   '75': '75 %',
+  '65': '65 %',
+  '60': '60 %',
   custom: 'compact',
 };
 

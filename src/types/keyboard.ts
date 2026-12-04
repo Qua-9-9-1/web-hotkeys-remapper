@@ -60,7 +60,7 @@ export interface HidIdentifier {
 }
 
 /** Form factors generated from templates (see `core/geometry.ts`). */
-export type FormFactor = 'fullsize' | 'tkl' | '75';
+export type FormFactor = 'fullsize' | 'tkl' | '75' | '65' | '60';
 
 /** A key placed by hand, in units. `h` defaults to 1 and `shape` to `rect`. */
 export type KeyPlacement = Omit<PhysicalKey, 'shape' | 'h'> & Partial<Pick<PhysicalKey, 'shape' | 'h'>>;

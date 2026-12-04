@@ -64,7 +64,8 @@ Créez `src/data/keyboards/<id>.json` :
 }
 ```
 
-- **Gabarits** : `fullsize` (100 %), `tkl` (sans pavé numérique), `75` (compact). Options :
+- **Gabarits** : `fullsize` (100 %), `tkl` (sans pavé numérique), `75` (compact), `65` (sans rangée F,
+  flèches et colonne de navigation), `60` (bloc alphanumérique seul). Options :
   `leftMods` / `rightMods` (modificateurs autour de la barre d'espace), `omit` (touches absentes),
   `extraKeys` (touches dédiées placées à la main), `offsetX` / `offsetY` (place pour une rangée ou colonne en plus).
   Pour une géométrie exotique, `"template": "custom"` avec une liste `keys` (`id`, `x`, `y`, `w`, `h` en unités).

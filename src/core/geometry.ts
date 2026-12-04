@@ -101,6 +101,21 @@ function compact75(b: Builder, iso: boolean, leftMods: KeyId[], rightMods: KeyId
   b.row(5, cluster(['ArrowLeft', 'ArrowDown', 'ArrowRight'], 13));
 }
 
+/** Compact 65 %: no F row, arrows tucked under a short right Shift, one nav column on the right. */
+function compact65(b: Builder, iso: boolean, leftMods: KeyId[], rightMods: KeyId[]) {
+  alphaBlock(b, 0, iso, { rShiftW: 1.75, leftMods, rightMods, bottomWidth: 13 });
+  b.row(0, [['Delete', 15]]);
+  b.row(1, [['PageUp', 15]]);
+  b.row(2, [['PageDown', 15]]);
+  b.row(3, [['ArrowUp', 14], ['End', 15]]);
+  b.row(4, cluster(['ArrowLeft', 'ArrowDown', 'ArrowRight'], 13));
+}
+
+/** Compact 60 %: the alphanumeric block only; arrows, F row and nav keys live on the Fn layer. */
+function compact60(b: Builder, iso: boolean, leftMods: KeyId[], rightMods: KeyId[]) {
+  alphaBlock(b, 0, iso, { rShiftW: 2.75, leftMods, rightMods, bottomWidth: 15 });
+}
+
 function fromTemplate(
   template: FormFactor,
   standard: PhysicalStandard,
@@ -111,6 +126,10 @@ function fromTemplate(
   const iso = standard === 'ISO';
   if (template === '75') {
     compact75(b, iso, leftMods ?? DEFAULT_LEFT, rightMods ?? ['AltRight', 'Fn', 'ControlRight']);
+  } else if (template === '65') {
+    compact65(b, iso, leftMods ?? DEFAULT_LEFT, rightMods ?? ['AltRight', 'Fn', 'ControlRight']);
+  } else if (template === '60') {
+    compact60(b, iso, leftMods ?? DEFAULT_LEFT, rightMods ?? ['AltRight', 'Fn', 'ContextMenu', 'ControlRight']);
   } else {
     const right = rightMods ?? ['AltRight', 'MetaRight', 'ContextMenu', 'ControlRight'];
     fullsizeOrTkl(b, iso, template === 'fullsize', leftMods ?? DEFAULT_LEFT, right);
