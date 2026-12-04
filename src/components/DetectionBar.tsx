@@ -4,6 +4,7 @@ import type { KeyboardProfile, LayoutId } from '../types/keyboard';
 import { KEYBOARDS, keyboardsByVendor } from '../data/keyboards';
 import { LAYOUT_IDS, LAYOUT_NAMES } from '../core/layouts';
 import { detectWithWebHid, formatHidId, isWebHidSupported, type DetectedOs } from '../core/detection';
+import { newKeyboardIssueUrl, profileErrorIssueUrl } from '../core/issues';
 import { Badge, Button, selectClass } from './ui';
 
 const OS_NAMES: Record<DetectedOs, string> = {
@@ -39,7 +40,7 @@ export function DetectionBar({ os, detectedLayout, layoutSource, layoutSetting, 
   profile: KeyboardProfile;
   onProfile: (id: string) => void;
 }) {
-  const [hidMessage, setHidMessage] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null);
+  const [hidMessage, setHidMessage] = useState<{ tone: 'ok' | 'warn'; text: string; requestUrl?: string } | null>(null);
   const [busy, setBusy] = useState(false);
 
   const runHid = async () => {
@@ -55,6 +56,7 @@ export function DetectionBar({ os, detectedLayout, layoutSource, layoutSetting, 
         setHidMessage({
           tone: 'warn',
           text: `« ${r.device.productName || 'Périphérique'} » (${formatHidId(r.device)}) n'est pas encore dans la base : choisissez le modèle le plus proche.`,
+          requestUrl: newKeyboardIssueUrl({ name: r.device.productName || undefined, hid: formatHidId(r.device) }),
         });
         break;
       case 'cancelled':
@@ -121,8 +123,25 @@ export function DetectionBar({ os, detectedLayout, layoutSource, layoutSetting, 
       {hidMessage && (
         <p className={`w-full text-xs ${hidMessage.tone === 'ok' ? 'text-emerald-300' : 'text-amber-300'}`}>
           {hidMessage.text}
+          {hidMessage.requestUrl && (
+            <>
+              {' '}
+              <a href={hidMessage.requestUrl} target="_blank" rel="noreferrer" className="underline hover:text-amber-200">
+                Demander son ajout
+              </a>
+            </>
+          )}
         </p>
       )}
+      <p className="w-full text-xs text-slate-500 sm:text-right">
+        <a href={newKeyboardIssueUrl()} target="_blank" rel="noreferrer" className="hover:text-slate-300 hover:underline">
+          Votre clavier n'est pas dans la liste ?
+        </a>
+        {' · '}
+        <a href={profileErrorIssueUrl(profile)} target="_blank" rel="noreferrer" className="hover:text-slate-300 hover:underline">
+          Signaler une erreur sur ce clavier
+        </a>
+      </p>
     </div>
   );
 }

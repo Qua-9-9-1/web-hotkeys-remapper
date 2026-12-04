@@ -1,0 +1,34 @@
+name: Ajouter un clavier
+description: Proposer un modèle de clavier absent de la liste.
+title: "[Clavier] "
+labels: [keyboard]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Modèle
+      description: Marque et référence exactes (ex. Logitech K120, Dell KB216).
+    validations:
+      required: true
+  - type: input
+    id: hid
+    attributes:
+      label: Identifiant USB (facultatif)
+      description: Affiché par le bouton « Détecter (USB) » de l'app, au format 046d:c31c.
+  - type: input
+    id: layout
+    attributes:
+      label: Disposition
+      description: AZERTY français, QWERTY US, QWERTZ…
+  - type: textarea
+    id: shortcuts
+    attributes:
+      label: Touches spéciales et raccourcis Fn
+      description: Ce que fait chaque touche multimédia ou combinaison Fn (ex. Fn + F10 = piste précédente).
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources et photo
+      description: Lien vers le manuel ou la fiche du fabricant, et/ou photo du clavier (glisser-déposer ici).
