@@ -4,6 +4,8 @@ import type { KeyboardProfile, KeyId } from '../../types/keyboard';
 import { keyInfo } from '../keycodes';
 import { buildExportPlan, GENERATOR_NAME, type ResolvedMapping } from './shared';
 import { OS_LABELS } from '../platforms';
+import { MESSAGES } from '../../i18n/messages';
+import { tr, type Lang } from '../../i18n/lang';
 
 const FN_ALIAS = 'fn';
 const TAP_HOLD_MS = 200;
@@ -19,13 +21,14 @@ function aligned(cells: string[], widths: number[], indent = '  '): string {
   return indent + cells.map((c, i) => c.padEnd(widths[i])).join(' ').trimEnd();
 }
 
-export function generateKanata(config: RemapConfig, profile: KeyboardProfile): string {
-  const plan = buildExportPlan(config, profile);
+export function generateKanata(config: RemapConfig, profile: KeyboardProfile, lang: Lang = 'en'): string {
+  const t = MESSAGES[lang].generator;
+  const plan = buildExportPlan(config, profile, lang);
   const os = config.targetOs;
   const lines: string[] = [
-    `;; Configuration Kanata générée par ${GENERATOR_NAME}`,
-    `;; Clavier : ${profile.name} (${profile.standard}) · Cible : ${OS_LABELS[os]}`,
-    ';; Documentation : https://github.com/jtroo/kanata',
+    `;; ${t.kanataTitle} ${GENERATOR_NAME}`,
+    `;; ${t.keyboard}: ${tr(profile.name, lang)} (${profile.standard}) · ${t.target}: ${OS_LABELS[os]}`,
+    `;; ${t.documentation}: https://github.com/jtroo/kanata`,
     '',
   ];
   const warnings = [...plan.warnings];
@@ -34,11 +37,11 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
       maps.flatMap((m): Array<[KeyId, string]> => {
         const out = kanataAction(m.action, os);
         if (!keyInfo(m.key).kanata) {
-          warnings.push(`Touche ${m.key} ignorée : Kanata ne sait pas l'intercepter.`);
+          warnings.push(t.keyIgnored(m.key));
           return [];
         }
         if (out === null) {
-          warnings.push(`« ${m.action.label} » ignoré : pas d'équivalent Kanata sous ${OS_LABELS[os]}.`);
+          warnings.push(t.noKanata(tr(m.action.label, lang), OS_LABELS[os]));
           return [];
         }
         return [[m.key, out]];
@@ -55,7 +58,7 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
 
   if (keys.length === 0) {
     lines.push(
-      ';; Aucune touche remappée pour l\'instant : ce fichier ne change rien.',
+      `;; ${t.kanataEmpty}`,
       '',
       '(defcfg process-unmapped-keys yes)',
       '(defsrc esc)',
@@ -65,11 +68,11 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
   }
 
   const needsCmd = [...baseMap.values(), ...fnMap.values()].some((v) => v.startsWith('(cmd'));
-  lines.push('(defcfg', '  ;; Les touches non listées dans defsrc gardent leur comportement normal.', '  process-unmapped-keys yes');
+  lines.push('(defcfg', `  ;; ${t.unmapped}`, '  process-unmapped-keys yes');
   if (needsCmd) {
     lines.push(
-      '  ;; Requis pour lancer des programmes (verrouillage, calculatrice, veille).',
-      '  ;; Utilisez la variante « cmd_allowed » du binaire Kanata (fournie dans son archive).',
+      `  ;; ${t.cmdNeeded}`,
+      `  ;; ${t.cmdBinary}`,
       '  danger-enable-cmd yes',
     );
   }
@@ -81,8 +84,8 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
     lines.push(
       '(defalias',
       config.fnTapPassthrough
-        ? `  ;; Maintenir ${tap} = couche Fn, appui bref = ${tap} normal.\n  ${FN_ALIAS} (tap-hold ${TAP_HOLD_MS} ${TAP_HOLD_MS} ${tap} ${hold})`
-        : `  ;; Maintenir ${tap} = couche Fn (sa fonction d'origine est désactivée).\n  ${FN_ALIAS} ${hold}`,
+        ? `  ;; ${t.holdTap(tap)}\n  ${FN_ALIAS} (tap-hold ${TAP_HOLD_MS} ${TAP_HOLD_MS} ${tap} ${hold})`
+        : `  ;; ${t.holdOnly(tap)}\n  ${FN_ALIAS} ${hold}`,
       ')',
       '',
     );
@@ -97,7 +100,7 @@ export function generateKanata(config: RemapConfig, profile: KeyboardProfile): s
   lines.push('(defsrc', aligned(src, widths), ')', '');
   lines.push('(deflayer base', aligned(base, widths), ')');
   if (plan.fnTrigger) {
-    lines.push('', `;; Couche active tant que la touche Fn virtuelle est maintenue.`);
+    lines.push('', `;; ${t.fnLayerActive}`);
     lines.push(`(deflayer ${FN_ALIAS}`, aligned(fn, widths), ')');
   }
   return lines.join('\n') + '\n';

@@ -38,7 +38,7 @@ keyboard.
   ],
   "sources": [{ "label": "Dell KB216 data sheet", "url": "https://…" }],
   "confidence": "high",
-  "notes": "Shown under the native shortcuts in the app (written in French, like the interface)."
+  "notes": { "en": "Shown under the native shortcuts in the app.", "fr": "Affiché sous les raccourcis natifs." }
 }
 ```
 
@@ -46,7 +46,7 @@ keyboard.
 
 | Field | Description |
 |---|---|
-| `id`, `name`, `vendor` | Identifier, display name, manufacturer (used to group the list). |
+| `id`, `name`, `vendor` | Identifier, display name, manufacturer (used to group the list). Product names stay as is; a name that needs translating (generic templates) can be `{ "en": …, "fr": … }`. |
 | `layout` | Legends of the most common variant: `fr-azerty`, `us-qwerty`, `uk-qwerty`, `be-azerty`, `ch-qwertz`, `de-qwertz`, `es-qwerty`, `it-qwerty`, `pt-qwerty`, `nordic-qwerty`. |
 | `geometry` | Physical layout, see below. |
 | `hasFnKey` | Whether the keyboard has a hardware Fn key. Must match the presence of a `Fn` key in the geometry. |
@@ -54,7 +54,7 @@ keyboard.
 | `nativeShortcuts` | Factory shortcuts, see below. |
 | `sources` | Where the shortcuts come from. Required as soon as there is a native shortcut. |
 | `confidence` | `high` (official documentation), `medium` (official functions, estimated positions) or `low` (third-party sources). |
-| `notes` | Free text shown in the app. |
+| `notes` | Text shown in the app, as `{ "en": …, "fr": … }`. Source `label`s can be translated the same way. |
 
 ## Geometry
 

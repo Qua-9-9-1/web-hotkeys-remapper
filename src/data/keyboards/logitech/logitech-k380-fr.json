@@ -40,9 +40,9 @@
     { "layer": "fn", "key": "AudioVolumeUp", "action": "key.insert" }
   ],
   "sources": [
-    { "label": "Logitech : touches de raccourci du K380", "url": "https://support.logi.com/hc/en-us/articles/360023184954-Shortcut-and-media-keys-for-the-K380-keyboard" },
-    { "label": "Logitech : utiliser F1-F12 en touches standard", "url": "https://support.logi.com/hc/en-us/articles/360023263714" }
+    { "label": { "en": "Logitech: K380 shortcut keys", "fr": "Logitech : touches de raccourci du K380" }, "url": "https://support.logi.com/hc/en-us/articles/360023184954-Shortcut-and-media-keys-for-the-K380-keyboard" },
+    { "label": { "en": "Logitech: using F1-F12 as standard keys", "fr": "Logitech : utiliser F1-F12 en touches standard" }, "url": "https://support.logi.com/hc/en-us/articles/360023263714" }
   ],
   "confidence": "medium",
-  "notes": "Par défaut, la rangée F envoie les fonctions multimédia ; Fn + F1…F12 envoie F1-F12. Pas de Fn Lock matériel : l'inversion se règle dans Logitech Options+. Fn + Tab (capture) et Fn + 13e touche (Inser) sont lus sur les légendes, à vérifier."
+  "notes": { "en": "By default, the F row sends media functions; Fn + F1…F12 sends F1-F12. No hardware Fn Lock: the swap is set in Logitech Options+. Fn + Tab (screenshot) and Fn + 13th key (Insert) are read from the legends and need checking.", "fr": "Par défaut, la rangée F envoie les fonctions multimédia ; Fn + F1…F12 envoie F1-F12. Pas de Fn Lock matériel : l'inversion se règle dans Logitech Options+. Fn + Tab (capture) et Fn + 13e touche (Inser) sont lus sur les légendes, à vérifier." }
 }

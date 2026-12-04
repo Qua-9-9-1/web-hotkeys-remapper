@@ -1,4 +1,5 @@
 import type { KeyboardProfile } from '../types/keyboard';
+import { tr } from '../i18n/lang';
 
 export const REPO_URL = 'https://github.com/Qua-9-9-1/win-media-hotkeys-remapper';
 
@@ -11,7 +12,7 @@ function issueFormUrl(template: string, fields: Record<string, string | undefine
 
 export function newKeyboardIssueUrl(device?: { name?: string; hid?: string }): string {
   return issueFormUrl('new-keyboard.yml', {
-    title: device?.name ? `[Clavier] ${device.name}` : undefined,
+    title: device?.name ? `[Keyboard] ${device.name}` : undefined,
     model: device?.name,
     hid: device?.hid,
   });
@@ -19,7 +20,7 @@ export function newKeyboardIssueUrl(device?: { name?: string; hid?: string }): s
 
 export function profileErrorIssueUrl(profile: KeyboardProfile): string {
   return issueFormUrl('profile-error.yml', {
-    title: `[Erreur] ${profile.name}`,
+    title: `[Profile error] ${tr(profile.name, 'en')}`,
     profile: profile.id,
   });
 }

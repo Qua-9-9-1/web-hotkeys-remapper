@@ -1,5 +1,6 @@
 import type { KeyId, LayoutId } from '../types/keyboard';
-import { KEY_CODES } from './keycodes';
+import { keyLabel } from './keycodes';
+import type { Lang, Localized } from '../i18n/lang';
 
 /**
  * Character keys, row by row, in physical order. Each layout below gives one
@@ -13,7 +14,7 @@ const ROWS: KeyId[][] = [
 ];
 
 interface LayoutDefinition {
-  name: string;
+  name: Localized;
   /** Unshifted characters, one string per row of `ROWS`. */
   base: [string, string, string, string];
   /** Shifted characters (a space means "no shifted legend"). */
@@ -25,52 +26,52 @@ const EU_ROW3: [string, string] = ['<zxcvbnm,.-', '>ZXCVBNM;:_'];
 
 const DEFINITIONS: Record<LayoutId, LayoutDefinition> = {
   'us-qwerty': {
-    name: 'QWERTY US',
+    name: { en: 'US QWERTY', fr: 'QWERTY US' },
     base: ['`1234567890-=', 'qwertyuiop[]', "asdfghjkl;'\\", '\\zxcvbnm,./'],
     shift: ['~!@#$%^&*()_+', 'QWERTYUIOP{}', 'ASDFGHJKL:"|', '|ZXCVBNM<>?'],
   },
   'uk-qwerty': {
-    name: 'QWERTY UK',
+    name: { en: 'UK QWERTY', fr: 'QWERTY UK' },
     base: ['`1234567890-=', 'qwertyuiop[]', "asdfghjkl;'#", '\\zxcvbnm,./'],
     shift: ['¬!"£$%^&*()_+', 'QWERTYUIOP{}', 'ASDFGHJKL:@~', '|ZXCVBNM<>?'],
   },
   'fr-azerty': {
-    name: 'AZERTY France',
+    name: { en: 'French AZERTY', fr: 'AZERTY France' },
     base: ['²&é"\'(-è_çà)=', 'azertyuiop^$', 'qsdfghjklmù*', '<wxcvbn,;:!'],
     shift: [' 1234567890°+', 'AZERTYUIOP¨£', 'QSDFGHJKLM%µ', '>WXCVBN?./§'],
   },
   'be-azerty': {
-    name: 'AZERTY Belgique',
+    name: { en: 'Belgian AZERTY', fr: 'AZERTY Belgique' },
     base: ['²&é"\'(§è!çà)-', 'azertyuiop^$', 'qsdfghjklmùµ', '<wxcvbn,;:='],
     shift: ['³1234567890°_', 'AZERTYUIOP¨*', 'QSDFGHJKLM%£', '>WXCVBN?./+'],
   },
   'ch-qwertz': {
-    name: 'QWERTZ Suisse',
+    name: { en: 'Swiss QWERTZ', fr: 'QWERTZ Suisse' },
     base: ["§1234567890'^", 'qwertzuiopü¨', 'asdfghjklöä$', '<yxcvbnm,.-'],
     shift: ['°+"*ç%&/()=?`', 'QWERTZUIOPè!', 'ASDFGHJKLéà£', '>YXCVBNM;:_'],
   },
   'de-qwertz': {
-    name: 'QWERTZ Allemagne',
+    name: { en: 'German QWERTZ', fr: 'QWERTZ Allemagne' },
     base: ['^1234567890ß´', 'qwertzuiopü+', 'asdfghjklöä#', '<yxcvbnm,.-'],
     shift: ['°!"§$%&/()=?`', 'QWERTZUIOPÜ*', "ASDFGHJKLÖÄ'", '>YXCVBNM;:_'],
   },
   'es-qwerty': {
-    name: 'QWERTY Espagne',
+    name: { en: 'Spanish QWERTY', fr: 'QWERTY Espagne' },
     base: ["º1234567890'¡", 'qwertyuiop`+', 'asdfghjklñ´ç', EU_ROW3[0]],
     shift: ['ª!"·$%&/()=?¿', 'QWERTYUIOP^*', 'ASDFGHJKLÑ¨Ç', EU_ROW3[1]],
   },
   'it-qwerty': {
-    name: 'QWERTY Italie',
+    name: { en: 'Italian QWERTY', fr: 'QWERTY Italie' },
     base: ["\\1234567890'ì", 'qwertyuiopè+', 'asdfghjklòàù', EU_ROW3[0]],
     shift: ['|!"£$%&/()=?^', 'QWERTYUIOPé*', 'ASDFGHJKLç°§', EU_ROW3[1]],
   },
   'pt-qwerty': {
-    name: 'QWERTY Portugal',
+    name: { en: 'Portuguese QWERTY', fr: 'QWERTY Portugal' },
     base: ["\\1234567890'«", 'qwertyuiop+´', 'asdfghjklçº~', EU_ROW3[0]],
     shift: ['|!"#$%&/()=?»', 'QWERTYUIOP*`', 'ASDFGHJKLÇª^', EU_ROW3[1]],
   },
   'nordic-qwerty': {
-    name: 'QWERTY nordique (SE/FI/NO/DK)',
+    name: { en: 'Nordic QWERTY (SE/FI/NO/DK)', fr: 'QWERTY nordique (SE/FI/NO/DK)' },
     base: ['§1234567890+´', 'qwertyuiopå¨', "asdfghjklöä'", EU_ROW3[0]],
     shift: ['½!"#¤%&/()=?`', 'QWERTYUIOPÅ^', 'ASDFGHJKLÖÄ*', EU_ROW3[1]],
   },
@@ -105,15 +106,15 @@ export const LAYOUT_IDS = Object.keys(DEFINITIONS) as LayoutId[];
 
 export const LAYOUT_NAMES = Object.fromEntries(
   Object.entries(DEFINITIONS).map(([id, def]) => [id, def.name]),
-) as Record<LayoutId, string>;
+) as Record<LayoutId, Localized>;
 
 export interface KeyLegend {
   main: string;
   shifted?: string;
 }
 
-export function keyLegend(id: KeyId, layout: LayoutId): KeyLegend {
-  return LEGENDS[layout].get(id) ?? { main: KEY_CODES[id]?.label ?? id };
+export function keyLegend(id: KeyId, layout: LayoutId, lang: Lang = 'en'): KeyLegend {
+  return LEGENDS[layout].get(id) ?? { main: keyLabel(id, lang) };
 }
 
 /** Unshifted character produced by a key in a layout (lowercase), if any. */

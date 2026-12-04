@@ -1,7 +1,7 @@
 {
   "id": "generic-iso-fr",
-  "name": "Clavier générique 100 % ISO",
-  "vendor": "Générique",
+  "name": { "en": "Generic full-size keyboard, ISO", "fr": "Clavier générique 100 % ISO" },
+  "vendor": "Generic",
   "layout": "fr-azerty",
   "geometry": { "template": "fullsize", "standard": "ISO", "rightOfAltGr": "MetaRight" },
   "hasFnKey": false,

@@ -21,8 +21,8 @@
     { "layer": "fn", "key": "ArrowDown", "action": "sys.backlightDown" }
   ],
   "sources": [
-    { "label": "Manuel HyperX Alloy Origins Core", "url": "https://media.kingston.com/support/downloads/Alloy_Origins_Core_user_manual.pdf" }
+    { "label": { "en": "HyperX Alloy Origins Core manual", "fr": "Manuel HyperX Alloy Origins Core" }, "url": "https://media.kingston.com/support/downloads/Alloy_Origins_Core_user_manual.pdf" }
   ],
   "confidence": "high",
-  "notes": "Fn + F1 / F2 / F3 sélectionnent les profils de la mémoire interne. Le mode jeu (Fn + F12) désactive la touche Windows. La version 100 % (Alloy Origins) utilise les mêmes combinaisons."
+  "notes": { "en": "Fn + F1 / F2 / F3 select the onboard memory profiles. Game mode (Fn + F12) disables the Windows key. The full-size version (Alloy Origins) uses the same combinations.", "fr": "Fn + F1 / F2 / F3 sélectionnent les profils de la mémoire interne. Le mode jeu (Fn + F12) désactive la touche Windows. La version 100 % (Alloy Origins) utilise les mêmes combinaisons." }
 }

@@ -1,7 +1,7 @@
 {
   "id": "generic-75-ansi",
-  "name": "Clavier générique compact 75 % ANSI",
-  "vendor": "Générique",
+  "name": { "en": "Generic compact 75% keyboard, ANSI", "fr": "Clavier générique compact 75 % ANSI" },
+  "vendor": "Generic",
   "layout": "us-qwerty",
   "geometry": { "template": "75", "standard": "ANSI" },
   "hasFnKey": true,

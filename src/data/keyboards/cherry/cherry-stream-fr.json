@@ -34,9 +34,9 @@
     { "layer": "base", "key": "PcLock", "action": "sys.lock" }
   ],
   "sources": [
-    { "label": "Fiche technique Cherry STREAM (DigiKey)", "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6254/JK-8500GB-2.pdf" },
-    { "label": "Fiche technique Cherry STREAM (Farnell)", "url": "https://www.farnell.com/datasheets/3108159.pdf" }
+    { "label": { "en": "Cherry STREAM data sheet (DigiKey)", "fr": "Fiche technique Cherry STREAM (DigiKey)" }, "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6254/JK-8500GB-2.pdf" },
+    { "label": { "en": "Cherry STREAM data sheet (Farnell)", "fr": "Fiche technique Cherry STREAM (Farnell)" }, "url": "https://www.farnell.com/datasheets/3108159.pdf" }
   ],
   "confidence": "medium",
-  "notes": "Les 10 fonctions viennent de la fiche Cherry ; la position exacte des touches multimédia dans le bandeau est estimée."
+  "notes": { "en": "The 10 functions come from the Cherry data sheet; the exact position of the media keys in the top strip is estimated.", "fr": "Les 10 fonctions viennent de la fiche Cherry ; la position exacte des touches multimédia dans le bandeau est estimée." }
 }

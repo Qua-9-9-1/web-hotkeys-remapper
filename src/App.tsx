@@ -17,8 +17,10 @@ import { HelpModal } from './components/HelpModal';
 import { ConfigFileButtons } from './components/ConfigFileButtons';
 import { DetectionBar, type LayoutSource } from './components/DetectionBar';
 import { NativeShortcuts } from './components/NativeShortcuts';
-import { Button } from './components/ui';
-import { KEY_CODES } from './core/keycodes';
+import { Button, selectClass } from './components/ui';
+import { KEY_CODES, keyLabel } from './core/keycodes';
+import { I18nProvider, makeI18n } from './i18n/context';
+import { detectLang, LANG_NAMES, LANGS, saveLang, type Lang } from './i18n/lang';
 
 const detectedOs = detectOs();
 const defaultTargetOs = detectedOs === 'unknown' ? 'windows' : detectedOs;
@@ -35,6 +37,19 @@ export default function App() {
   const [detectedLayout, setDetectedLayout] = useState<LayoutId>(guessLayoutFromLanguage);
   const [layoutSource, setLayoutSource] = useState<LayoutSource>('language');
   const [help, setHelp] = useState<ExportFormat | null>(null);
+  const [lang, setLangState] = useState<Lang>(detectLang);
+  const i18n = useMemo(
+    () =>
+      makeI18n(lang, (l) => {
+        saveLang(l);
+        setLangState(l);
+      }),
+    [lang],
+  );
+  const { t } = i18n;
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const layoutSourceRef = useRef(layoutSource);
   layoutSourceRef.current = layoutSource;
 
@@ -100,7 +115,7 @@ export default function App() {
   const selected = profile.keys.find((k) => k.id === selectedKey);
   const canAssign = !!selected && !selected.hardwareOnly && selected.id !== config.fnTrigger;
   const targetLabel = selected
-    ? `${layer === 'fn' ? 'Fn + ' : ''}${keyLegend(selected.id, layout).main || 'Espace'}`
+    ? `${layer === 'fn' ? 'Fn + ' : ''}${keyLegend(selected.id, layout, lang).main || t.keyboard.space}`
     : '';
 
   const assign = (key: KeyId, actionId: string) => {
@@ -109,12 +124,13 @@ export default function App() {
   };
 
   const fnHint = config.fnTrigger
-    ? `Fn virtuelle : ${KEY_CODES[config.fnTrigger]?.label ?? config.fnTrigger} (maintenir)`
+    ? t.app.fnHintTrigger(keyLabel(config.fnTrigger, lang))
     : profile.nativeShortcuts.length > 0
-      ? 'Les raccourcis natifs du clavier sont affichés en ambre.'
-      : 'Aucune touche Fn virtuelle définie.';
+      ? t.app.fnHintNative
+      : t.app.fnHintNone;
 
   return (
+    <I18nProvider value={i18n}>
     <div className="mx-auto max-w-[1500px] px-4 py-5 sm:px-6">
       <header className="mb-5 space-y-4">
         <div className="flex flex-wrap items-center gap-3">
@@ -124,7 +140,7 @@ export default function App() {
           <div>
             <h1 className="text-lg font-semibold text-white">Keyboard Remapper</h1>
             <p className="text-xs text-slate-400">
-              Recréez vos raccourcis sur n'importe quel clavier · export Kanata & AutoHotkey v2 · 100 % dans le navigateur
+              {t.app.subtitle}
             </p>
           </div>
           <div className="ml-auto" />
@@ -138,14 +154,26 @@ export default function App() {
           <Button
             variant="ghost"
             onClick={() => {
-              if (confirm('Effacer toute la configuration ?')) {
+              if (confirm(t.app.resetConfirm)) {
                 dispatch({ type: 'replace', config: { ...initialConfig(config.targetOs), profileId: config.profileId } });
                 setSelectedKey(null);
               }
             }}
           >
-            <RotateCcw size={15} /> Réinitialiser
+            <RotateCcw size={15} /> {t.app.reset}
           </Button>
+          <select
+            className={selectClass}
+            value={lang}
+            aria-label={t.app.language}
+            onChange={(e) => i18n.setLang(e.target.value as Lang)}
+          >
+            {LANGS.map((l) => (
+              <option key={l} value={l}>
+                {LANG_NAMES[l]}
+              </option>
+            ))}
+          </select>
         </div>
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
           <DetectionBar
@@ -239,10 +267,11 @@ export default function App() {
       </div>
 
       <footer className="mt-8 text-center text-xs text-slate-500">
-        Aucune donnée ne quitte votre navigateur. Configuration sauvegardée localement.
+        {t.app.footer}
       </footer>
 
       {help && <HelpModal format={help} os={config.targetOs} onClose={() => setHelp(null)} />}
     </div>
+    </I18nProvider>
   );
 }

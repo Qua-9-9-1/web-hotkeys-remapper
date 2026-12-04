@@ -25,9 +25,9 @@
     { "layer": "fn", "key": "F12", "action": "sys.backlightUp" }
   ],
   "sources": [
-    { "label": "Guide d'information produit SteelSeries Apex 3", "url": "https://www.mediaexpert.pl/products/files/69/6999910/instrukcja-obslugi-STEELSERIES-Apex-3-TKL.pdf" },
-    { "label": "Raccourcis Apex (F9-F12, source tierce)", "url": "https://defkey.com/steelseries-apex-pro-shortcuts" }
+    { "label": { "en": "SteelSeries Apex 3 product information guide", "fr": "Guide d'information produit SteelSeries Apex 3" }, "url": "https://www.mediaexpert.pl/products/files/69/6999910/instrukcja-obslugi-STEELSERIES-Apex-3-TKL.pdf" },
+    { "label": { "en": "Apex shortcuts (F9-F12, third-party source)", "fr": "Raccourcis Apex (F9-F12, source tierce)" }, "url": "https://defkey.com/steelseries-apex-pro-shortcuts" }
   ],
   "confidence": "medium",
-  "notes": "Fonctions officielles ; positions estimées. Bouton multimédia : 1 appui = lecture/pause, 2 = piste suivante, 3 = piste précédente. Molette (rotation = volume, appui = muet) représentée par trois touches. Touche SteelSeries + F9 fait défiler les profils (F9-F12 repris de l'Apex Pro)."
+  "notes": { "en": "Official functions; positions estimated. Media button: 1 press = play/pause, 2 = next track, 3 = previous track. Dial (turn = volume, press = mute) shown as three keys. SteelSeries key + F9 cycles profiles (F9-F12 taken from the Apex Pro).", "fr": "Fonctions officielles ; positions estimées. Bouton multimédia : 1 appui = lecture/pause, 2 = piste suivante, 3 = piste précédente. Molette (rotation = volume, appui = muet) représentée par trois touches. Touche SteelSeries + F9 fait défiler les profils (F9-F12 repris de l'Apex Pro)." }
 }

@@ -29,8 +29,8 @@
     { "layer": "fn", "key": "F8", "action": "media.next" }
   ],
   "sources": [
-    { "label": "Corsair : manuel K70 CORE", "url": "https://www.corsair.com/ww/en/explorer/gamer/keyboards/k70-core/" }
+    { "label": { "en": "Corsair: K70 CORE manual", "fr": "Corsair : manuel K70 CORE" }, "url": "https://www.corsair.com/ww/en/explorer/gamer/keyboards/k70-core/" }
   ],
   "confidence": "medium",
-  "notes": "Fonctions officielles ; emplacement du bouton multimédia et de la molette estimé. La molette (rotation = volume, appui = muet) est représentée par trois touches et change de mode avec Fn + F12. Fn + F2 fait défiler les profils. Version TKL : Win Lock passe sur Fn + F9."
+  "notes": { "en": "Official functions; position of the media button and dial estimated. The dial (turn = volume, press = mute) is shown as three keys and changes mode with Fn + F12. Fn + F2 cycles profiles. TKL version: Win Lock moves to Fn + F9.", "fr": "Fonctions officielles ; emplacement du bouton multimédia et de la molette estimé. La molette (rotation = volume, appui = muet) est représentée par trois touches et change de mode avec Fn + F12. Fn + F2 fait défiler les profils. Version TKL : Win Lock passe sur Fn + F9." }
 }

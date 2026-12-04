@@ -34,9 +34,9 @@
     { "layer": "fn", "key": "MetaLeft", "action": "hw.winLock" }
   ],
   "sources": [
-    { "label": "Keychron : combinaisons de touches K8", "url": "https://keychron.com/blogs/news/k8-key-combinations" },
-    { "label": "Manuel Keychron K8", "url": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/k8_user_manual_english_version.pdf?v=1609224503" }
+    { "label": { "en": "Keychron: K8 key combinations", "fr": "Keychron : combinaisons de touches K8" }, "url": "https://keychron.com/blogs/news/k8-key-combinations" },
+    { "label": { "en": "Keychron K8 manual", "fr": "Manuel Keychron K8" }, "url": "https://cdn.shopify.com/s/files/1/0059/0630/1017/files/k8_user_manual_english_version.pdf?v=1609224503" }
   ],
   "confidence": "high",
-  "notes": "K8 d'origine (pas Pro/Max), mode Windows. Fn + X + L (maintenu 3-4 s) inverse F1-F12 et multimédia. Verrouillage Windows (Fn + Win) uniquement sur la version non rétroéclairée."
+  "notes": { "en": "Original K8 (not Pro/Max), Windows mode. Fn + X + L (held 3-4 s) swaps F1-F12 and media. Windows lock (Fn + Win) only on the non-backlit version.", "fr": "K8 d'origine (pas Pro/Max), mode Windows. Fn + X + L (maintenu 3-4 s) inverse F1-F12 et multimédia. Verrouillage Windows (Fn + Win) uniquement sur la version non rétroéclairée." }
 }

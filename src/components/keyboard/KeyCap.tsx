@@ -2,6 +2,7 @@ import { useState, type DragEvent } from 'react';
 import type { ActionDefinition } from '../../types/actions';
 import type { PhysicalKey } from '../../types/keyboard';
 import type { KeyLegend } from '../../core/layouts';
+import { useI18n } from '../../i18n/context';
 
 export const ACTION_DRAG_TYPE = 'application/x-remapper-action';
 
@@ -29,6 +30,7 @@ export function KeyCap({ k, unit, state, onSelect, onDropAction }: {
   onSelect: () => void;
   onDropAction: (actionId: string) => void;
 }) {
+  const { t, tx } = useI18n();
   const [dragOver, setDragOver] = useState(false);
   const gap = Math.max(2, unit * 0.08);
   const shown = state.custom ?? state.native;
@@ -74,12 +76,12 @@ export function KeyCap({ k, unit, state, onSelect, onDropAction }: {
   };
 
   const title = [
-    state.legend.main || (k.id === 'Space' ? 'Espace' : k.id),
-    k.hardwareOnly && 'Touche Fn matérielle (gérée par le clavier, non remappable)',
-    state.isFnTrigger && 'Touche Fn virtuelle',
-    state.custom && `Personnalisé : ${state.custom.label}`,
-    state.native && `Natif : ${state.native.label}`,
-    state.nativeFn && `Natif avec Fn : ${state.nativeFn.label}`,
+    state.legend.main || (k.id === 'Space' ? t.keyboard.space : k.id),
+    k.hardwareOnly && t.keyboard.hardwareFn,
+    state.isFnTrigger && t.keyboard.trigger,
+    state.custom && t.keyboard.custom(tx(state.custom.label)),
+    state.native && t.keyboard.native(tx(state.native.label)),
+    state.nativeFn && t.keyboard.nativeFn(tx(state.nativeFn.label)),
   ]
     .filter(Boolean)
     .join(' · ');
@@ -113,10 +115,10 @@ export function KeyCap({ k, unit, state, onSelect, onDropAction }: {
           </span>
           <span className="mt-auto flex min-w-0 flex-col items-center gap-0.5 self-center">
             <Icon size={Math.max(10, unit * 0.32)} strokeWidth={2.2} />
-            {unit >= 34 && <span className="truncate font-semibold">{shown.short}</span>}
+            {unit >= 34 && <span className="truncate font-semibold">{tx(shown.short)}</span>}
           </span>
           {state.custom && state.native && (
-            <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-amber-400" title="Le raccourci natif reste disponible avec la touche Fn matérielle" />
+            <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-amber-400" title={t.keyboard.nativeStillAvailable} />
           )}
         </>
       ) : (

@@ -1,6 +1,7 @@
 import { ArrowRight, CircleHelp, Download, ExternalLink, TriangleAlert } from 'lucide-react';
 import type { TargetOs } from '../types/actions';
 import { EXPORT_TOOLS, OS_LABELS, type ExportFormat } from '../core/platforms';
+import { useI18n } from '../i18n/context';
 import { Button } from './ui';
 
 const linkClass =
@@ -13,15 +14,16 @@ export function ExportToolPanel({ format, os, onFormat, onHelp }: {
   onFormat: (format: ExportFormat) => void;
   onHelp: () => void;
 }) {
+  const { t, tx } = useI18n();
   const tool = EXPORT_TOOLS[format][os];
 
   if (!tool) {
     return (
       <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
         <TriangleAlert size={16} className="shrink-0 text-amber-300" />
-        <span>Ce format ne fonctionne pas sous {OS_LABELS[os]}.</span>
+        <span>{t.tool.unsupported(OS_LABELS[os])}</span>
         <Button className="ml-auto" onClick={() => onFormat('kanata')}>
-          Utiliser Kanata <ArrowRight size={15} />
+          {t.tool.useKanata} <ArrowRight size={15} />
         </Button>
       </div>
     );
@@ -31,7 +33,7 @@ export function ExportToolPanel({ format, os, onFormat, onHelp }: {
     <div className="mb-3 rounded-lg border border-slate-800 bg-slate-950/60 px-4 py-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="text-sm text-slate-300">
-          Ouvrir ce fichier sous {OS_LABELS[os]} avec{' '}
+          {t.tool.openWith(OS_LABELS[os])}{' '}
           <a href={tool.homepage} target="_blank" rel="noreferrer" className="font-medium text-cyan-300 hover:underline">
             {tool.name}
           </a>
@@ -39,21 +41,21 @@ export function ExportToolPanel({ format, os, onFormat, onHelp }: {
         <div className="flex flex-wrap gap-2">
           {tool.downloads.map((d) => (
             <a key={d.url} href={d.url} target="_blank" rel="noreferrer" className={linkClass}>
-              <Download size={14} /> {d.label}
+              <Download size={14} /> {tx(d.label)}
             </a>
           ))}
         </div>
         <Button variant="ghost" className="ml-auto" onClick={onHelp}>
-          <CircleHelp size={15} /> Installation pas à pas
+          <CircleHelp size={15} /> {t.tool.stepByStep}
         </Button>
       </div>
       {tool.requires && (
         <p className="mt-2 text-xs text-slate-400">
-          À installer d'abord :{' '}
+          {t.tool.installFirst}{' '}
           <a href={tool.requires.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-cyan-300 hover:underline">
-            {tool.requires.label} <ExternalLink size={12} />
+            {tx(tool.requires.label)} <ExternalLink size={12} />
           </a>{' '}
-          — {tool.requires.why}
+          — {tx(tool.requires.why)}
         </p>
       )}
     </div>

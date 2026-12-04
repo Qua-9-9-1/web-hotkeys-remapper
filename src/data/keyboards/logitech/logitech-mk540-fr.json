@@ -48,9 +48,9 @@
     { "layer": "fn", "key": "ControlRight", "action": "key.contextMenu" }
   ],
   "sources": [
-    { "label": "Guide de démarrage MK540 (copie manuals.plus)", "url": "https://manuals.plus/logitech/mk540-advanced-wireless-keyboard-and-mouse-combo-manual" },
-    { "label": "Fiche technique Logitech MK540", "url": "https://logitech.com/content/dam/logitech/en/business/pdf/mk540-advanced-wireless-combo-data-sheet.pdf" }
+    { "label": { "en": "MK540 quick start guide (manuals.plus copy)", "fr": "Guide de démarrage MK540 (copie manuals.plus)" }, "url": "https://manuals.plus/logitech/mk540-advanced-wireless-keyboard-and-mouse-combo-manual" },
+    { "label": { "en": "Logitech MK540 data sheet", "fr": "Fiche technique Logitech MK540" }, "url": "https://logitech.com/content/dam/logitech/en/business/pdf/mk540-advanced-wireless-combo-data-sheet.pdf" }
   ],
   "confidence": "medium",
-  "notes": "Fonctions officielles ; positions des boutons ronds (lecture, volume) et des 4 touches au-dessus du pavé numérique estimées d'après la photo. Fn + Ctrl droit = Menu (légende ≡). L'inversion Fn se règle dans Logi Options+."
+  "notes": { "en": "Official functions; positions of the round buttons (playback, volume) and of the 4 keys above the numeric keypad estimated from the photo. Fn + right Ctrl = Menu (≡ legend). The Fn swap is set in Logi Options+.", "fr": "Fonctions officielles ; positions des boutons ronds (lecture, volume) et des 4 touches au-dessus du pavé numérique estimées d'après la photo. Fn + Ctrl droit = Menu (légende ≡). L'inversion Fn se règle dans Logi Options+." }
 }

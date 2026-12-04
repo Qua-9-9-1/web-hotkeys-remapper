@@ -5,7 +5,7 @@ ready-to-use files for [Kanata](https://github.com/jtroo/kanata) (`.kbd`, Window
 [AutoHotkey v2](https://www.autohotkey.com/) (`.ahk`, Windows), and tells you which program to install,
 with a direct download link.
 
-**➡ Open the app: <https://qua-9-9-1.github.io/win-media-hotkeys-remapper/>** (interface in French)
+**➡ Open the app: <https://qua-9-9-1.github.io/win-media-hotkeys-remapper/>** (English and French)
 
 Example: get back the `Fn + F10/F11/F12` keys (previous / play-pause / next) of a Dell KB216 on a
 Logitech K120, which has no Fn key, by using `Caps Lock` as a virtual Fn key.

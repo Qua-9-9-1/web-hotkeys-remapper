@@ -1,5 +1,6 @@
 import type { KeyboardProfile, KeyboardProfileDefinition } from '../../types/keyboard';
 import { boundingBox, buildGeometry } from '../../core/geometry';
+import { tr } from '../../i18n/lang';
 
 /**
  * Every `<vendor>/<id>.json` file below this folder is a keyboard profile.
@@ -25,7 +26,8 @@ export function resolveProfile(def: KeyboardProfileDefinition): KeyboardProfile 
   };
 }
 
-export const GENERIC_VENDOR = 'Générique';
+/** Vendor of the generic templates (displayed translated). */
+export const GENERIC_VENDOR = 'Generic';
 
 /** Sorted by vendor then name; generic templates last. */
 export const KEYBOARDS: KeyboardProfile[] = Object.values(PROFILE_FILES)
@@ -34,7 +36,7 @@ export const KEYBOARDS: KeyboardProfile[] = Object.values(PROFILE_FILES)
     (a, b) =>
       Number(a.vendor === GENERIC_VENDOR) - Number(b.vendor === GENERIC_VENDOR) ||
       a.vendor.localeCompare(b.vendor) ||
-      a.name.localeCompare(b.name, undefined, { numeric: true }),
+      tr(a.name, 'en').localeCompare(tr(b.name, 'en'), undefined, { numeric: true }),
   );
 
 /** Profiles grouped by vendor, for `<optgroup>` menus. */

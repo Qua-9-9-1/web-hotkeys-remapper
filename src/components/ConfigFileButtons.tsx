@@ -2,12 +2,14 @@ import { useRef, useState } from 'react';
 import { FileDown, FileUp } from 'lucide-react';
 import type { TargetOs } from '../types/actions';
 import type { RemapConfig } from '../types/config';
-import { exportConfigFile, importConfigFile } from '../state/configReducer';
+import { ConfigFileError, exportConfigFile, importConfigFile } from '../state/configReducer';
+import { useI18n } from '../i18n/context';
 import { downloadText } from '../utils/download';
 import { Button } from './ui';
 
 /** Saves the configuration to a .json file and loads it back (backup, other computer). */
 export function ConfigFileButtons({ config, onImport }: { config: RemapConfig; onImport: (config: RemapConfig) => void }) {
+  const { t } = useI18n();
   const input = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -20,9 +22,9 @@ export function ConfigFileButtons({ config, onImport }: { config: RemapConfig; o
     if (!file) return;
     try {
       onImport(importConfigFile(await file.text(), fallbackOs));
-      flash(true, 'Configuration importée.');
+      flash(true, t.configFile.imported);
     } catch (e) {
-      flash(false, e instanceof Error ? e.message : 'Import impossible.');
+      flash(false, e instanceof ConfigFileError ? t.configFile[e.reason] : t.configFile.failed);
     }
   };
 
@@ -34,10 +36,10 @@ export function ConfigFileButtons({ config, onImport }: { config: RemapConfig; o
         </span>
       )}
       <Button variant="ghost" onClick={() => downloadText('keyboard-remapper-config.json', exportConfigFile(config), 'application/json')}>
-        <FileDown size={15} /> Exporter
+        <FileDown size={15} /> {t.configFile.export}
       </Button>
       <Button variant="ghost" onClick={() => input.current?.click()}>
-        <FileUp size={15} /> Importer
+        <FileUp size={15} /> {t.configFile.import}
       </Button>
       <input
         ref={input}

@@ -1,4 +1,5 @@
 import type { KeyId } from '../types/keyboard';
+import { tr, type Lang, type Text } from '../i18n/lang';
 
 /**
  * Translation table for every physical key we know about.
@@ -13,7 +14,7 @@ import type { KeyId } from '../types/keyboard';
 export interface KeyCodeInfo {
   kanata: string;
   ahk: string;
-  label?: string;
+  label?: Text;
 }
 
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -26,7 +27,7 @@ const letterScanCodes = [
 const sc = (n: number) => `SC${n.toString(16).toUpperCase().padStart(3, '0')}`;
 
 const table: Record<KeyId, KeyCodeInfo> = {
-  Escape: { kanata: 'esc', ahk: 'Esc', label: 'Échap' },
+  Escape: { kanata: 'esc', ahk: 'Esc', label: { en: 'Esc', fr: 'Échap' } },
   Backquote: { kanata: 'grv', ahk: sc(0x29) },
   Minus: { kanata: '-', ahk: sc(0x0c) },
   Equal: { kanata: '=', ahk: sc(0x0d) },
@@ -35,43 +36,43 @@ const table: Record<KeyId, KeyCodeInfo> = {
   BracketLeft: { kanata: '[', ahk: sc(0x1a) },
   BracketRight: { kanata: ']', ahk: sc(0x1b) },
   Backslash: { kanata: '\\', ahk: sc(0x2b) },
-  CapsLock: { kanata: 'caps', ahk: 'CapsLock', label: 'Verr. Maj' },
+  CapsLock: { kanata: 'caps', ahk: 'CapsLock', label: { en: 'Caps Lock', fr: 'Verr. Maj' } },
   Semicolon: { kanata: ';', ahk: sc(0x27) },
   Quote: { kanata: "'", ahk: sc(0x28) },
-  Enter: { kanata: 'ret', ahk: 'Enter', label: 'Entrée' },
-  ShiftLeft: { kanata: 'lsft', ahk: 'LShift', label: 'Maj ⇧' },
+  Enter: { kanata: 'ret', ahk: 'Enter', label: { en: 'Enter', fr: 'Entrée' } },
+  ShiftLeft: { kanata: 'lsft', ahk: 'LShift', label: { en: 'Shift ⇧', fr: 'Maj ⇧' } },
   IntlBackslash: { kanata: '102d', ahk: sc(0x56) },
   Comma: { kanata: ',', ahk: sc(0x33) },
   Period: { kanata: '.', ahk: sc(0x34) },
   Slash: { kanata: '/', ahk: sc(0x35) },
-  ShiftRight: { kanata: 'rsft', ahk: 'RShift', label: 'Maj ⇧' },
+  ShiftRight: { kanata: 'rsft', ahk: 'RShift', label: { en: 'Shift ⇧', fr: 'Maj ⇧' } },
   ControlLeft: { kanata: 'lctl', ahk: 'LCtrl', label: 'Ctrl' },
   MetaLeft: { kanata: 'lmet', ahk: 'LWin', label: 'Win' },
   AltLeft: { kanata: 'lalt', ahk: 'LAlt', label: 'Alt' },
   Space: { kanata: 'spc', ahk: 'Space', label: '' },
-  AltRight: { kanata: 'ralt', ahk: 'RAlt', label: 'Alt Gr' },
+  AltRight: { kanata: 'ralt', ahk: 'RAlt', label: { en: 'AltGr', fr: 'Alt Gr' } },
   MetaRight: { kanata: 'rmet', ahk: 'RWin', label: 'Win' },
   ContextMenu: { kanata: 'menu', ahk: 'AppsKey', label: 'Menu' },
   ControlRight: { kanata: 'rctl', ahk: 'RCtrl', label: 'Ctrl' },
-  PrintScreen: { kanata: 'prnt', ahk: 'PrintScreen', label: 'Impr' },
-  ScrollLock: { kanata: 'slck', ahk: 'ScrollLock', label: 'Arrêt défil' },
+  PrintScreen: { kanata: 'prnt', ahk: 'PrintScreen', label: { en: 'PrtSc', fr: 'Impr' } },
+  ScrollLock: { kanata: 'slck', ahk: 'ScrollLock', label: { en: 'ScrLk', fr: 'Arrêt défil' } },
   Pause: { kanata: 'pause', ahk: 'Pause', label: 'Pause' },
-  Insert: { kanata: 'ins', ahk: 'Insert', label: 'Inser' },
+  Insert: { kanata: 'ins', ahk: 'Insert', label: { en: 'Ins', fr: 'Inser' } },
   Home: { kanata: 'home', ahk: 'Home', label: '↖' },
   PageUp: { kanata: 'pgup', ahk: 'PgUp', label: 'Pg ↑' },
-  Delete: { kanata: 'del', ahk: 'Delete', label: 'Suppr' },
-  End: { kanata: 'end', ahk: 'End', label: 'Fin' },
+  Delete: { kanata: 'del', ahk: 'Delete', label: { en: 'Del', fr: 'Suppr' } },
+  End: { kanata: 'end', ahk: 'End', label: { en: 'End', fr: 'Fin' } },
   PageDown: { kanata: 'pgdn', ahk: 'PgDn', label: 'Pg ↓' },
   ArrowUp: { kanata: 'up', ahk: 'Up', label: '↑' },
   ArrowLeft: { kanata: 'left', ahk: 'Left', label: '←' },
   ArrowDown: { kanata: 'down', ahk: 'Down', label: '↓' },
   ArrowRight: { kanata: 'rght', ahk: 'Right', label: '→' },
-  NumLock: { kanata: 'nlck', ahk: 'NumLock', label: 'Verr Num' },
+  NumLock: { kanata: 'nlck', ahk: 'NumLock', label: { en: 'Num Lock', fr: 'Verr Num' } },
   NumpadDivide: { kanata: 'kp/', ahk: 'NumpadDiv', label: '/' },
   NumpadMultiply: { kanata: 'kp*', ahk: 'NumpadMult', label: '*' },
   NumpadSubtract: { kanata: 'kp-', ahk: 'NumpadSub', label: '−' },
   NumpadAdd: { kanata: 'kp+', ahk: 'NumpadAdd', label: '+' },
-  NumpadEnter: { kanata: 'kprt', ahk: 'NumpadEnter', label: 'Entrée' },
+  NumpadEnter: { kanata: 'kprt', ahk: 'NumpadEnter', label: { en: 'Enter', fr: 'Entrée' } },
   NumpadDecimal: { kanata: 'kp.', ahk: 'NumpadDot', label: '.' },
   Fn: { kanata: '', ahk: '', label: 'Fn' },
   // Second hardware Fn key, on keyboards that have one on each side.
@@ -153,6 +154,12 @@ export function isDedicatedKey(id: KeyId): boolean {
 export function isHardwareOnly(id: KeyId): boolean {
   const info = KEY_CODES[id];
   return !!info && !info.kanata && !info.ahk;
+}
+
+/** Display name of a non-character key in the interface language (`id` when unknown). */
+export function keyLabel(id: KeyId, lang: Lang): string {
+  const label = KEY_CODES[id]?.label;
+  return label === undefined ? id : tr(label, lang);
 }
 
 export function keyInfo(id: KeyId): KeyCodeInfo {

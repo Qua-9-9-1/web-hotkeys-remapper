@@ -3,6 +3,7 @@ import type { RemapConfig } from '../../types/config';
 import type { KeyboardProfile, KeyId, LayerId, LayoutId } from '../../types/keyboard';
 import { getAction } from '../../data/actions';
 import { keyLegend } from '../../core/layouts';
+import { useI18n } from '../../i18n/context';
 import { KeyCap } from './KeyCap';
 
 /** Unit size (px) adapted to the available width. */
@@ -32,6 +33,7 @@ export function VirtualKeyboard({ profile, layout, config, layer, selectedKey, p
   onSelect: (key: KeyId) => void;
   onAssign: (key: KeyId, actionId: string) => void;
 }) {
+  const { t, tx, lang } = useI18n();
   const { ref, unit } = useUnit(profile.width + 0.5);
   const nativesOf = (l: LayerId) =>
     new Map(profile.nativeShortcuts.filter((s) => s.layer === l).map((s) => [s.key, getAction(s.action)]));
@@ -43,7 +45,7 @@ export function VirtualKeyboard({ profile, layout, config, layer, selectedKey, p
     <div ref={ref} className="w-full overflow-x-auto pb-1">
       <div
         role="group"
-        aria-label={`Clavier virtuel ${profile.name}, couche ${layer === 'fn' ? 'Fn' : 'principale'}`}
+        aria-label={t.keyboard.group(tx(profile.name), layer === 'fn')}
         className="relative mx-auto rounded-2xl bg-slate-950/80 ring-1 ring-slate-800"
         style={{
           width: profile.width * unit + unit * 0.5,
@@ -58,7 +60,7 @@ export function VirtualKeyboard({ profile, layout, config, layer, selectedKey, p
               k={k}
               unit={unit}
               state={{
-                legend: k.label ? { main: k.label } : keyLegend(k.id, layout),
+                legend: k.label ? { main: k.label } : keyLegend(k.id, layout, lang),
                 custom: getAction(config.layers[layer][k.id]),
                 native: natives.get(k.id) ?? undefined,
                 nativeFn: nativeFn.get(k.id) ?? undefined,

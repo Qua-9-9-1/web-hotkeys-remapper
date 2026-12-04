@@ -34,7 +34,7 @@ describe('generateKanata', () => {
     const config = { ...withFn(), targetOs: 'linux' as const, fnTrigger: null };
     const out = generateKanata(config, k120);
     expect(out).not.toContain('deflayer fn');
-    expect(out).toContain('ignoré');
+    expect(out).toContain('ignored');
     const linux = generateKanata({ ...withFn(), targetOs: 'linux' }, k120);
     expect(linux).toContain('(cmd gnome-calculator)');
   });
@@ -46,18 +46,26 @@ describe('generateKanata', () => {
       layers: { base: {}, fn: { KeyC: 'prod.copy', KeyV: 'sys.calculator', KeyL: 'sys.lock', KeyE: 'sys.dictation' } },
     };
     const out = generateKanata(config, k120);
-    expect(out).toContain('Cible : macOS');
+    expect(out).toContain('Target: macOS');
     expect(out).toMatch(/\(deflayer fn\n.*M-c/);
     expect(out).toContain('(cmd open -a Calculator)');
     expect(out).toContain('C-M-q');
+    expect(out).toContain('“Voice typing” ignored: no Kanata equivalent on macOS');
+    expect(generateAhk(config, k120)).toContain('macOS or Linux');
+  });
+
+  it('writes comments in the interface language', () => {
+    const config: RemapConfig = { ...withFn(), targetOs: 'macos', layers: { base: {}, fn: { KeyE: 'sys.dictation' } } };
+    const out = generateKanata(config, k120, 'fr');
+    expect(out).toContain('Cible: macOS');
     expect(out).toContain('« Dictée vocale » ignoré : pas d\'équivalent Kanata sous macOS');
-    expect(generateAhk(config, k120)).toContain('macOS ou Linux');
+    expect(generateAhk(config, k120, 'fr')).toContain('macOS ou Linux');
   });
 
   it('skips actions without Kanata equivalent with a warning', () => {
     const config = { ...initialConfig(), layers: { base: { F5: 'media.stop', F6: 'app.mail' }, fn: {} } };
     const out = generateKanata(config, k120);
-    expect(out).toContain('« Stop » ignoré');
+    expect(out).toContain('“Stop” ignored');
     expect(out).toMatch(/\(defsrc\n\s+f6\n\)/);
     expect(out).not.toContain('danger-enable-cmd');
     expect(generateAhk(config, k120)).toContain('F5::Send "{Media_Stop}"');

@@ -1,6 +1,6 @@
 {
   "id": "apple-magic-keyboard-fr",
-  "name": "Apple Magic Keyboard (sous Windows)",
+  "name": { "en": "Apple Magic Keyboard (on Windows)", "fr": "Apple Magic Keyboard (sous Windows)" },
   "vendor": "Apple",
   "layout": "fr-azerty",
   "geometry": {
@@ -24,9 +24,9 @@
     { "layer": "base", "key": "F12", "action": "media.volUp" }
   ],
   "sources": [
-    { "label": "Apple : touches de fonction sous Boot Camp", "url": "https://support.apple.com/guide/bootcamp-control-panel/bcmp423a8bcd/mac" },
-    { "label": "Apple : utiliser un clavier Apple sous Windows", "url": "https://support.apple.com/en-us/HT1167" }
+    { "label": { "en": "Apple: function keys in Boot Camp", "fr": "Apple : touches de fonction sous Boot Camp" }, "url": "https://support.apple.com/guide/bootcamp-control-panel/bcmp423a8bcd/mac" },
+    { "label": { "en": "Apple: using an Apple keyboard in Windows", "fr": "Apple : utiliser un clavier Apple sous Windows" }, "url": "https://support.apple.com/en-us/HT1167" }
   ],
   "confidence": "medium",
-  "notes": "Modèle compact sans pavé numérique. Cmd = Windows, Option = Alt, Option droite = Alt Gr. Les fonctions multimédia de la rangée F n'existent qu'avec les pilotes Boot Camp (Mac Intel). Sur un PC ordinaire, la rangée F envoie F1-F12 et la touche Fn est inopérante : utilisez une touche Fn virtuelle pour recréer le multimédia."
+  "notes": { "en": "Compact model without numeric keypad. Cmd = Windows, Option = Alt, right Option = AltGr. The media functions of the F row only exist with the Boot Camp drivers (Intel Macs). On a regular PC, the F row sends F1-F12 and the Fn key does nothing: use a virtual Fn key to recreate the media functions.", "fr": "Modèle compact sans pavé numérique. Cmd = Windows, Option = Alt, Option droite = Alt Gr. Les fonctions multimédia de la rangée F n'existent qu'avec les pilotes Boot Camp (Mac Intel). Sur un PC ordinaire, la rangée F envoie F1-F12 et la touche Fn est inopérante : utilisez une touche Fn virtuelle pour recréer le multimédia." }
 }

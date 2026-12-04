@@ -34,8 +34,8 @@
   ],
   "sources": [
     { "label": "Razer Cynosa V2 Master Guide", "url": "https://dl.razerzone.com/master-guides/RazerSynapse3/CYNOSAV2-00000606-en.pdf" },
-    { "label": "Razer : aperçu Cynosa V2", "url": "https://mysupport.razer.com/app/answers/detail/a_id/2828/~/at-a-glance:-razer-cynosa-v2-%7C-rz03-03400" }
+    { "label": { "en": "Razer: Cynosa V2 at a glance", "fr": "Razer : aperçu Cynosa V2" }, "url": "https://mysupport.razer.com/app/answers/detail/a_id/2828/~/at-a-glance:-razer-cynosa-v2-%7C-rz03-03400" }
   ],
   "confidence": "high",
-  "notes": "4 boutons multimédia au-dessus du pavé numérique et molette/bascule de volume en haut à droite. Fn + F10 = mode jeu (désactive la touche Windows). Pas de Fn Lock."
+  "notes": { "en": "4 media buttons above the numeric keypad and a volume wheel/rocker in the top right. Fn + F10 = game mode (disables the Windows key). No Fn Lock.", "fr": "4 boutons multimédia au-dessus du pavé numérique et molette/bascule de volume en haut à droite. Fn + F10 = mode jeu (désactive la touche Windows). Pas de Fn Lock." }
 }

@@ -1,7 +1,7 @@
 {
   "id": "generic-75-iso",
-  "name": "Clavier générique compact 75 % ISO",
-  "vendor": "Générique",
+  "name": { "en": "Generic compact 75% keyboard, ISO", "fr": "Clavier générique compact 75 % ISO" },
+  "vendor": "Generic",
   "layout": "fr-azerty",
   "geometry": { "template": "75", "standard": "ISO" },
   "hasFnKey": true,

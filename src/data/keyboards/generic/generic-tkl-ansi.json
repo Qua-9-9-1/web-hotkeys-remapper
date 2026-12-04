@@ -1,7 +1,7 @@
 {
   "id": "generic-tkl-ansi",
-  "name": "Clavier générique TKL (sans pavé num.) ANSI",
-  "vendor": "Générique",
+  "name": { "en": "Generic TKL keyboard (no numpad), ANSI", "fr": "Clavier générique TKL (sans pavé num.) ANSI" },
+  "vendor": "Generic",
   "layout": "us-qwerty",
   "geometry": { "template": "tkl", "standard": "ANSI" },
   "hasFnKey": false,

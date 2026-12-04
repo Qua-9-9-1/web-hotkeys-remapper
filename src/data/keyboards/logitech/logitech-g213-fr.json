@@ -33,9 +33,9 @@
     { "layer": "base", "key": "MediaTrackNext", "action": "media.next" }
   ],
   "sources": [
-    { "label": "Logitech : mode jeu du G213", "url": "https://support.logi.com/hc/en-gb/articles/360023176094-Activate-Game-Mode-and-disable-keys-on-the-G213-gaming-keyboard" },
-    { "label": "Page produit Logitech G213", "url": "https://www.logitechg.com/en-us/shop/p/g213-rgb-gaming-keyboard" }
+    { "label": { "en": "Logitech: G213 game mode", "fr": "Logitech : mode jeu du G213" }, "url": "https://support.logi.com/hc/en-gb/articles/360023176094-Activate-Game-Mode-and-disable-keys-on-the-G213-gaming-keyboard" },
+    { "label": { "en": "Logitech G213 product page", "fr": "Page produit Logitech G213" }, "url": "https://www.logitechg.com/en-us/shop/p/g213-rgb-gaming-keyboard" }
   ],
   "confidence": "high",
-  "notes": "Pas de touche Fn (les combinaisons Fn + F9…F12 souvent citées concernent les G413/G512/G513). Touches mode jeu et rétroéclairage au-dessus d'Impr. écran et Pause ; multimédia au-dessus du pavé numérique."
+  "notes": { "en": "No Fn key (the often-quoted Fn + F9…F12 combinations are for the G413/G512/G513). Game mode and backlight keys above Print Screen and Pause; media keys above the numeric keypad.", "fr": "Pas de touche Fn (les combinaisons Fn + F9…F12 souvent citées concernent les G413/G512/G513). Touches mode jeu et rétroéclairage au-dessus d'Impr. écran et Pause ; multimédia au-dessus du pavé numérique." }
 }

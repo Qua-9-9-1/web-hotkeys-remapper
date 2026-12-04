@@ -32,10 +32,10 @@
     { "layer": "fn", "key": "PageUp", "action": "key.pause" }
   ],
   "sources": [
-    { "label": "Fiche technique Dell KB216", "url": "https://delltechnologies.com/asset/en-us/products/electronics-and-accessories/technical-support/dell_multimedia_keyboard_kb216_data_sheet.pdf" },
-    { "label": "Dell : touches multimédia des claviers externes", "url": "https://www.dell.com/support/kbdoc/en-us/000205137/how-to-use-the-multimedia-and-function-keys-on-dell-external-multimedia-keyboards" },
-    { "label": "Deskthority (disposition)", "url": "https://deskthority.net/wiki/Dell_KB216" }
+    { "label": { "en": "Dell KB216 data sheet", "fr": "Fiche technique Dell KB216" }, "url": "https://delltechnologies.com/asset/en-us/products/electronics-and-accessories/technical-support/dell_multimedia_keyboard_kb216_data_sheet.pdf" },
+    { "label": { "en": "Dell: media keys of external keyboards", "fr": "Dell : touches multimédia des claviers externes" }, "url": "https://www.dell.com/support/kbdoc/en-us/000205137/how-to-use-the-multimedia-and-function-keys-on-dell-external-multimedia-keyboards" },
+    { "label": { "en": "Deskthority (layout)", "fr": "Deskthority (disposition)" }, "url": "https://deskthority.net/wiki/Dell_KB216" }
   ],
   "confidence": "high",
-  "notes": "Muet / Volume − / Volume + remplacent Impr. écran, Arrêt défil. et Pause, déplacées sur Fn + Inser / Origine / Pg↑. Fn + Échap inverse F1-F12 et fonctions multimédia."
+  "notes": { "en": "Mute / Volume − / Volume + replace Print Screen, Scroll Lock and Pause, which move to Fn + Insert / Home / Page Up. Fn + Esc swaps F1-F12 and media functions.", "fr": "Muet / Volume − / Volume + remplacent Impr. écran, Arrêt défil. et Pause, déplacées sur Fn + Inser / Origine / Pg↑. Fn + Échap inverse F1-F12 et fonctions multimédia." }
 }

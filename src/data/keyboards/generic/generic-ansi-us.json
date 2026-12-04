@@ -1,7 +1,7 @@
 {
   "id": "generic-ansi-us",
-  "name": "Clavier générique 100 % ANSI",
-  "vendor": "Générique",
+  "name": { "en": "Generic full-size keyboard, ANSI", "fr": "Clavier générique 100 % ANSI" },
+  "vendor": "Generic",
   "layout": "us-qwerty",
   "geometry": { "template": "fullsize", "standard": "ANSI", "rightOfAltGr": "MetaRight" },
   "hasFnKey": false,

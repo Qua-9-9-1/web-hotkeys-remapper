@@ -42,9 +42,9 @@
     { "layer": "base", "key": "Sleep", "action": "sys.sleep" }
   ],
   "sources": [
-    { "label": "Fiche technique Dell KB522", "url": "https://i.dell.com/sites/csdocuments/Merchandizing_Docs/ja/jp/dell_business_multimedia_keyboard_kb522_data_sheet.pdf" },
+    { "label": { "en": "Dell KB522 data sheet", "fr": "Fiche technique Dell KB522" }, "url": "https://i.dell.com/sites/csdocuments/Merchandizing_Docs/ja/jp/dell_business_multimedia_keyboard_kb522_data_sheet.pdf" },
     { "label": "Deskthority", "url": "https://deskthority.net/wiki/Dell_KB522" }
   ],
   "confidence": "medium",
-  "notes": "Les 14 fonctions sont celles de la fiche Dell ; leur position exacte dans le bandeau supérieur est estimée. Le volume est une molette (représentée par deux touches)."
+  "notes": { "en": "The 14 functions are those of the Dell data sheet; their exact position in the top strip is estimated. The volume is a wheel (shown as two keys).", "fr": "Les 14 fonctions sont celles de la fiche Dell ; leur position exacte dans le bandeau supérieur est estimée. Le volume est une molette (représentée par deux touches)." }
 }

@@ -1,7 +1,7 @@
 {
   "id": "generic-tkl-iso",
-  "name": "Clavier générique TKL (sans pavé num.) ISO",
-  "vendor": "Générique",
+  "name": { "en": "Generic TKL keyboard (no numpad), ISO", "fr": "Clavier générique TKL (sans pavé num.) ISO" },
+  "vendor": "Generic",
   "layout": "fr-azerty",
   "geometry": { "template": "tkl", "standard": "ISO" },
   "hasFnKey": false,

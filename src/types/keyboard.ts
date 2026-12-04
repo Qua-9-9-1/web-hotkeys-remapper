@@ -1,3 +1,4 @@
+import type { Text } from '../i18n/lang';
 /**
  * Physical key identifier.
  *
@@ -99,14 +100,15 @@ export type GeometryDefinition =
 export type Confidence = 'high' | 'medium' | 'low';
 
 export interface SourceLink {
-  label: string;
+  label: Text;
   url: string;
 }
 
 /** Raw keyboard profile, as written in `src/data/keyboards/<vendor>/<id>.json`. */
 export interface KeyboardProfileDefinition {
   id: string;
-  name: string;
+  /** Product names are language-neutral; generic templates are localized. */
+  name: Text;
   vendor: string;
   /** Legends printed on the model sold in the most common variant. */
   layout: LayoutId;
@@ -117,7 +119,7 @@ export interface KeyboardProfileDefinition {
   /** Where the native shortcuts come from (official manual first). */
   sources?: SourceLink[];
   confidence?: Confidence;
-  notes?: string;
+  notes?: Text;
 }
 
 /** Resolved profile used by the application. */

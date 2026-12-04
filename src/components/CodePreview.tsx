@@ -8,6 +8,7 @@ import { generateAhk } from '../core/generators/ahk';
 import { downloadText } from '../utils/download';
 import { OS_LABELS, TARGET_OSES, type ExportFormat } from '../core/platforms';
 import { ExportToolPanel } from './ExportToolPanel';
+import { useI18n } from '../i18n/context';
 import { Button, Card } from './ui';
 
 export type { ExportFormat };
@@ -18,12 +19,13 @@ export function CodePreview({ profile, config, onTargetOs, onHelp }: {
   onTargetOs: (os: TargetOs) => void;
   onHelp: (format: ExportFormat) => void;
 }) {
+  const { t, lang } = useI18n();
   const [format, setFormat] = useState<ExportFormat>('kanata');
   const [copied, setCopied] = useState(false);
 
   const code = useMemo(
-    () => (format === 'kanata' ? generateKanata(config, profile) : generateAhk(config, profile)),
-    [format, config, profile],
+    () => (format === 'kanata' ? generateKanata(config, profile, lang) : generateAhk(config, profile, lang)),
+    [format, config, profile, lang],
   );
   const filename = format === 'kanata' ? `kanata-${profile.id}.kbd` : `remap-${profile.id}.ahk`;
 
@@ -53,11 +55,11 @@ export function CodePreview({ profile, config, onTargetOs, onHelp }: {
 
   return (
     <Card
-      title="Fichier généré"
+      title={t.code.title}
       icon={<Code size={16} />}
       actions={
         <Button variant="ghost" onClick={() => onHelp(format)}>
-          <CircleHelp size={15} /> Comment l'utiliser ?
+          <CircleHelp size={15} /> {t.code.howTo}
         </Button>
       }
     >
@@ -67,7 +69,7 @@ export function CodePreview({ profile, config, onTargetOs, onHelp }: {
           {tab('ahk', 'AutoHotkey v2 .ahk')}
         </div>
         <div className="inline-flex items-center gap-2 text-xs text-slate-400">
-          Système cible :
+          {t.code.targetOs}
           {TARGET_OSES.map((os) => (
             <label key={os} className="inline-flex items-center gap-1 text-slate-300">
               <input
@@ -84,10 +86,10 @@ export function CodePreview({ profile, config, onTargetOs, onHelp }: {
         <div className="ml-auto flex gap-2">
           <Button onClick={copy}>
             {copied ? <Check size={15} className="text-emerald-300" /> : <Copy size={15} />}
-            {copied ? 'Copié' : 'Copier'}
+            {copied ? t.code.copied : t.code.copy}
           </Button>
           <Button variant="primary" onClick={() => downloadText(filename, code)}>
-            <Download size={15} /> Télécharger {filename.slice(filename.lastIndexOf('.'))}
+            <Download size={15} /> {t.code.download(filename.slice(filename.lastIndexOf('.')))}
           </Button>
         </div>
       </div>

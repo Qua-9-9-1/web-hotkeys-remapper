@@ -31,9 +31,9 @@
     { "layer": "base", "key": "LaunchApp2", "action": "sys.calculator" }
   ],
   "sources": [
-    { "label": "Logitech : prise en main MK295 Silent", "url": "https://support.logi.com/hc/en-ph/articles/360053683453-Getting-Started-MK295-Silent-Wireless-Combo" },
-    { "label": "Schéma officiel des raccourcis", "url": "https://cx-assets.logi.com/CC%20Graphics/MK295%20Combo/MK295GS_4.jpg" }
+    { "label": { "en": "Logitech: getting started with the MK295 Silent", "fr": "Logitech : prise en main MK295 Silent" }, "url": "https://support.logi.com/hc/en-ph/articles/360053683453-Getting-Started-MK295-Silent-Wireless-Combo" },
+    { "label": { "en": "Official shortcut diagram", "fr": "Schéma officiel des raccourcis" }, "url": "https://cx-assets.logi.com/CC%20Graphics/MK295%20Combo/MK295GS_4.jpg" }
   ],
   "confidence": "high",
-  "notes": "8 touches de raccourci au-dessus de F1-F8. Pas de touche Windows droite. Sans fil (récepteur USB)."
+  "notes": { "en": "8 shortcut keys above F1-F8. No right Windows key. Wireless (USB receiver).", "fr": "8 touches de raccourci au-dessus de F1-F8. Pas de touche Windows droite. Sans fil (récepteur USB)." }
 }

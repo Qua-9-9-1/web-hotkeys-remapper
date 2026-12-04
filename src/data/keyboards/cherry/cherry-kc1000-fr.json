@@ -21,9 +21,9 @@
     { "layer": "base", "key": "Sleep", "action": "sys.sleep" }
   ],
   "sources": [
-    { "label": "Fiche technique Cherry KC 1000", "url": "https://docs.rs-online.com/695a/A700000015802839.pdf" },
-    { "label": "Page produit Cherry", "url": "https://www.cherry.de/en-gb/product/kc-1000" }
+    { "label": { "en": "Cherry KC 1000 data sheet", "fr": "Fiche technique Cherry KC 1000" }, "url": "https://docs.rs-online.com/695a/A700000015802839.pdf" },
+    { "label": { "en": "Cherry product page", "fr": "Page produit Cherry" }, "url": "https://www.cherry.de/en-gb/product/kc-1000" }
   ],
   "confidence": "high",
-  "notes": "4 touches de raccourci au-dessus du pavé numérique : calculatrice, e-mail, navigateur, veille."
+  "notes": { "en": "4 shortcut keys above the numeric keypad: calculator, e-mail, browser, sleep.", "fr": "4 touches de raccourci au-dessus du pavé numérique : calculatrice, e-mail, navigateur, veille." }
 }

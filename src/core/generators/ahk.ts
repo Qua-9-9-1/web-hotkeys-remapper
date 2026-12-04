@@ -3,15 +3,18 @@ import type { RemapConfig } from '../../types/config';
 import type { KeyboardProfile, KeyId } from '../../types/keyboard';
 import { keyInfo } from '../keycodes';
 import { buildExportPlan, GENERATOR_NAME, type ResolvedMapping } from './shared';
+import { MESSAGES } from '../../i18n/messages';
+import { tr, type Lang } from '../../i18n/lang';
 
 /** Escapes a string for an AHK v2 double-quoted literal. */
 const ahkString = (s: string) => `"${s.replace(/`/g, '``').replace(/"/g, '`"')}"`;
 
-export function ahkHotkey(key: KeyId, action: ActionDefinition): string {
+export function ahkHotkey(key: KeyId, action: ActionDefinition, lang: Lang = 'en'): string {
   const k = keyInfo(key).ahk;
-  const label = `  ; ${action.label}`;
+  const name = tr(action.label, lang);
+  const label = `  ; ${name}`;
   if (!action.ahk || !k) {
-    return `; ⚠ ${key} → « ${action.label} » ignoré : pas d'équivalent AutoHotkey.`;
+    return `; ⚠ ${MESSAGES[lang].generator.noAhk(key, name)}`;
   }
   switch (action.ahk.kind) {
     case 'remap':
@@ -30,16 +33,17 @@ const LOCK_KEYS: Record<string, string> = {
 };
 
 /** Hotkey that turns the trigger key into a "virtual Fn" modifier. */
-function fnTriggerBlock(trigger: KeyId, tapPassthrough: boolean): string[] {
+function fnTriggerBlock(trigger: KeyId, tapPassthrough: boolean, lang: Lang): string[] {
+  const t = MESSAGES[lang].generator;
   const k = keyInfo(trigger).ahk;
   if (!tapPassthrough) {
-    return [`; ${k} sert uniquement de touche Fn virtuelle (sa fonction d'origine est désactivée).`, `*${k}::return`];
+    return [`; ${t.triggerOnly(k)}`, `*${k}::return`];
   }
   const restore = LOCK_KEYS[k]
     ? `${LOCK_KEYS[k]} !GetKeyState(${ahkString(k)}, "T")`
     : `Send "{Blind}{${k}}"`;
   return [
-    `; Maintenir ${k} = couche Fn ; appui bref seul = ${k} normal.`,
+    `; ${t.triggerTap(k)}`,
     `*${k}:: {`,
     `    KeyWait ${ahkString(k)}`,
     `    if (A_PriorKey = ${ahkString(k)})`,
@@ -48,13 +52,14 @@ function fnTriggerBlock(trigger: KeyId, tapPassthrough: boolean): string[] {
   ];
 }
 
-export function generateAhk(config: RemapConfig, profile: KeyboardProfile): string {
-  const plan = buildExportPlan(config, profile);
+export function generateAhk(config: RemapConfig, profile: KeyboardProfile, lang: Lang = 'en'): string {
+  const t = MESSAGES[lang].generator;
+  const plan = buildExportPlan(config, profile, lang);
   const lines: string[] = [
-    `; Script AutoHotkey v2 généré par ${GENERATOR_NAME}`,
-    `; Clavier : ${profile.name} (${profile.standard})`,
-    '; Les touches caractères sont désignées par scan code (SCxxx) : le script',
-    '; fonctionne quelle que soit la disposition Windows (AZERTY, QWERTY...).',
+    `; ${t.ahkTitle} ${GENERATOR_NAME}`,
+    `; ${t.keyboard}: ${tr(profile.name, lang)} (${profile.standard})`,
+    `; ${t.scanCodes1}`,
+    `; ${t.scanCodes2}`,
     '',
     '#Requires AutoHotkey v2.0',
     '#SingleInstance Force',
@@ -63,31 +68,31 @@ export function generateAhk(config: RemapConfig, profile: KeyboardProfile): stri
   ];
   plan.warnings.forEach((w) => lines.push(`; ⚠ ${w}`));
   if (config.targetOs !== 'windows') {
-    lines.push('; ⚠ AutoHotkey ne fonctionne que sous Windows : utilisez le fichier Kanata sous macOS ou Linux.', '');
+    lines.push(`; ⚠ ${t.windowsOnly}`, '');
   }
 
   const section = (title: string, maps: ResolvedMapping[]) => {
     if (maps.length === 0) return;
     lines.push(`; ── ${title} ${'─'.repeat(Math.max(0, 60 - title.length))}`);
-    maps.forEach((m) => lines.push(ahkHotkey(m.key, m.action)));
+    maps.forEach((m) => lines.push(ahkHotkey(m.key, m.action, lang)));
     lines.push('');
   };
 
-  section('Couche principale', plan.base);
+  section(t.mainLayer, plan.base);
 
   if (plan.fnTrigger) {
     const k = keyInfo(plan.fnTrigger).ahk;
-    lines.push(`; ── Touche Fn virtuelle ${'─'.repeat(39)}`);
-    lines.push(...fnTriggerBlock(plan.fnTrigger, config.fnTapPassthrough), '');
+    lines.push(`; ── ${t.virtualFn} ${'─'.repeat(Math.max(0, 60 - t.virtualFn.length))}`);
+    lines.push(...fnTriggerBlock(plan.fnTrigger, config.fnTapPassthrough, lang), '');
     if (plan.fn.length > 0) {
       lines.push(`#HotIf GetKeyState(${ahkString(k)}, "P")`);
-      section(`Couche Fn (${k} maintenue)`, plan.fn);
+      section(t.fnLayer(k), plan.fn);
       lines.push('#HotIf', '');
     }
   }
 
   if (plan.base.length === 0 && plan.fn.length === 0 && !plan.fnTrigger) {
-    lines.push("; Aucune touche remappée pour l'instant : ce script ne change rien.", '');
+    lines.push(`; ${t.ahkEmpty}`, '');
   }
   return lines.join('\n');
 }

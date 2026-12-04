@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import type { Text } from '../i18n/lang';
 
 export type TargetOs = 'windows' | 'macos' | 'linux';
 
@@ -23,9 +24,9 @@ export type AhkOutput =
 export interface ActionDefinition {
   id: string;
   category: ActionCategory;
-  label: string;
+  label: Text;
   /** Very short label printed on the virtual key (keep under ~8 chars). */
-  short: string;
+  short: Text;
   icon: LucideIcon;
   /** Omitted when Kanata has no equivalent (the generator then warns). */
   kanata?: KanataOutput;

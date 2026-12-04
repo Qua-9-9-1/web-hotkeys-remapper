@@ -15,8 +15,8 @@ describe('config files', () => {
   });
 
   it('rejects files that are not ours', () => {
-    expect(() => importConfigFile('not json', 'windows')).toThrow('JSON valide');
-    expect(() => importConfigFile('{"foo": 1}', 'windows')).toThrow('Keyboard Remapper');
+    expect(() => importConfigFile('not json', 'windows')).toThrow('invalidJson');
+    expect(() => importConfigFile('{"foo": 1}', 'windows')).toThrow('notOurs');
   });
 
   it('drops unknown keys, actions and values', () => {

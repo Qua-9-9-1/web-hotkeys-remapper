@@ -9,7 +9,8 @@ describe('layouts', () => {
     expect(keyLegend('KeyY', 'de-qwertz')).toEqual({ main: 'Z' });
     expect(keyLegend('Digit2', 'fr-azerty')).toEqual({ main: 'é', shifted: '2' });
     expect(keyLegend('Backquote', 'fr-azerty')).toEqual({ main: '²', shifted: undefined });
-    expect(keyLegend('CapsLock', 'us-qwerty').main).toBe('Verr. Maj');
+    expect(keyLegend('CapsLock', 'us-qwerty').main).toBe('Caps Lock');
+    expect(keyLegend('CapsLock', 'fr-azerty', 'fr').main).toBe('Verr. Maj');
   });
 
   it('matches observed characters to the right layout', () => {

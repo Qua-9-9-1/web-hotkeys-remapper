@@ -43,8 +43,8 @@
     { "layer": "base", "key": "MediaTrackNext", "action": "media.next" }
   ],
   "sources": [
-    { "label": "Guide de démarrage Corsair K55 RGB PRO", "url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/49_002202_AA_AP_K55_RGB_PRO_QSG_Web.pdf" }
+    { "label": { "en": "Corsair K55 RGB PRO quick start guide", "fr": "Guide de démarrage Corsair K55 RGB PRO" }, "url": "https://assets.corsair.com/image/upload/corsairmedia/sys_master/productcontent/49_002202_AA_AP_K55_RGB_PRO_QSG_Web.pdf" }
   ],
   "confidence": "high",
-  "notes": "6 touches macro G1-G6 à gauche. Les combinaisons Fn ne concernent que l'éclairage (Fn + 1…0, -, =, [, ]). L'ordre des touches de volume et multimédia est lu sur le schéma du guide."
+  "notes": { "en": "6 macro keys G1-G6 on the left. Fn combinations only control lighting (Fn + 1…0, -, =, [, ]). The order of the volume and media keys is read from the guide's diagram.", "fr": "6 touches macro G1-G6 à gauche. Les combinaisons Fn ne concernent que l'éclairage (Fn + 1…0, -, =, [, ]). L'ordre des touches de volume et multimédia est lu sur le schéma du guide." }
 }

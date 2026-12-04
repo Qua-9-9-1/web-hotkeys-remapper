@@ -1,4 +1,6 @@
 import { getAction } from '../../data/actions';
+import { MESSAGES } from '../../i18n/messages';
+import type { Lang } from '../../i18n/lang';
 import type { ActionDefinition } from '../../types/actions';
 import type { RemapConfig } from '../../types/config';
 import type { KeyboardProfile, KeyId } from '../../types/keyboard';
@@ -25,7 +27,7 @@ export interface ExportPlan {
  * Native shortcuts of the keyboard are never exported: the firmware already
  * provides them through the hardware Fn key.
  */
-export function buildExportPlan(config: RemapConfig, profile: KeyboardProfile): ExportPlan {
+export function buildExportPlan(config: RemapConfig, profile: KeyboardProfile, lang: Lang = 'en'): ExportPlan {
   const warnings: string[] = [];
   const order = new Map(profile.keys.map((k, i) => [k.id, i]));
   const remappable = new Set(profile.keys.filter((k) => !k.hardwareOnly).map((k) => k.id));
@@ -41,9 +43,7 @@ export function buildExportPlan(config: RemapConfig, profile: KeyboardProfile): 
     config.fnTrigger && remappable.has(config.fnTrigger) ? config.fnTrigger : null;
   let fn = resolve('fn');
   if (!fnTrigger && fn.length > 0) {
-    warnings.push(
-      `${fn.length} raccourci(s) de la couche Fn ignoré(s) : aucune touche Fn virtuelle n'est définie.`,
-    );
+    warnings.push(MESSAGES[lang].generator.fnIgnored(fn.length));
     fn = [];
   }
 

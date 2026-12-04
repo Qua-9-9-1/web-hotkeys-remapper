@@ -31,9 +31,9 @@
     { "layer": "fn", "key": "PageUp", "action": "key.pause" }
   ],
   "sources": [
-    { "label": "Guide d'utilisation Dell KM636", "url": "https://dl.dell.com/manuals/all-products/esuprt_electronics/esuprt_mice_keyboards/dell-wir-kybrd-mouse-km636_User's%20Guide_en-us.pdf" },
-    { "label": "Dell : utilisation et dépannage du KM636", "url": "https://www.dell.com/support/kbdoc/000125197/dell-km636-keyboard-usage-and-troubleshooting-guide" }
+    { "label": { "en": "Dell KM636 user's guide", "fr": "Guide d'utilisation Dell KM636" }, "url": "https://dl.dell.com/manuals/all-products/esuprt_electronics/esuprt_mice_keyboards/dell-wir-kybrd-mouse-km636_User's%20Guide_en-us.pdf" },
+    { "label": { "en": "Dell: KM636 usage and troubleshooting", "fr": "Dell : utilisation et dépannage du KM636" }, "url": "https://www.dell.com/support/kbdoc/000125197/dell-km636-keyboard-usage-and-troubleshooting-guide" }
   ],
   "confidence": "high",
-  "notes": "Clavier sans fil du combo KM636, même disposition que le KB216. Muet / Volume − / Volume + remplacent Impr. écran, Arrêt défil. et Pause, déplacées sur Fn + Inser / Origine / Pg↑. Fn + Échap verrouille les fonctions secondaires de F1, F9-F12."
+  "notes": { "en": "Wireless keyboard of the KM636 combo, same layout as the KB216. Mute / Volume − / Volume + replace Print Screen, Scroll Lock and Pause, which move to Fn + Insert / Home / Page Up. Fn + Esc locks the secondary functions of F1 and F9-F12.", "fr": "Clavier sans fil du combo KM636, même disposition que le KB216. Muet / Volume − / Volume + remplacent Impr. écran, Arrêt défil. et Pause, déplacées sur Fn + Inser / Origine / Pg↑. Fn + Échap verrouille les fonctions secondaires de F1, F9-F12." }
 }

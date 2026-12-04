@@ -28,9 +28,9 @@
     { "layer": "base", "key": "LaunchApp2", "action": "sys.calculator" }
   ],
   "sources": [
-    { "label": "Fiche SHI (touches de raccourci)", "url": "https://www.shi.com/product/19066637/Microsoft-Wired-Keyboard-600" },
+    { "label": { "en": "SHI product sheet (shortcut keys)", "fr": "Fiche SHI (touches de raccourci)" }, "url": "https://www.shi.com/product/19066637/Microsoft-Wired-Keyboard-600" },
     { "label": "usb.ids", "url": "https://raw.githubusercontent.com/usbids/usbids/master/usb.ids" }
   ],
   "confidence": "low",
-  "notes": "Les 5 touches de raccourci (lecture/pause, muet, volume −/+, calculatrice) sont confirmées par les revendeurs, mais pas leur ordre ni leur position exacte : aucun manuel Microsoft trouvé."
+  "notes": { "en": "The 5 shortcut keys (play/pause, mute, volume −/+, calculator) are confirmed by resellers, but not their order or exact position: no Microsoft manual found.", "fr": "Les 5 touches de raccourci (lecture/pause, muet, volume −/+, calculatrice) sont confirmées par les revendeurs, mais pas leur ordre ni leur position exacte : aucun manuel Microsoft trouvé." }
 }

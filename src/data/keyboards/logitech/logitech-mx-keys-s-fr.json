@@ -57,9 +57,9 @@
     { "layer": "fn", "key": "ContextMenu", "action": "key.scrollLock" }
   ],
   "sources": [
-    { "label": "Logitech : prise en main MX Keys S", "url": "https://support.logi.com/hc/en-us/articles/13750828691991-Getting-Started-MX-Keys-S" },
-    { "label": "Logitech : nouvelles touches F du MX Keys S", "url": "https://support.logi.com/hc/articles/14191082247447-What-are-the-new-F-row-keys-on-MX-Keys-S" }
+    { "label": { "en": "Logitech: getting started with the MX Keys S", "fr": "Logitech : prise en main MX Keys S" }, "url": "https://support.logi.com/hc/en-us/articles/13750828691991-Getting-Started-MX-Keys-S" },
+    { "label": { "en": "Logitech: new F keys of the MX Keys S", "fr": "Logitech : nouvelles touches F du MX Keys S" }, "url": "https://support.logi.com/hc/articles/14191082247447-What-are-the-new-F-row-keys-on-MX-Keys-S" }
   ],
   "confidence": "medium",
-  "notes": "Par défaut, la rangée F envoie les fonctions multimédia ; Fn + F1…F12 envoie F1-F12, Fn + Échap inverse (Fn Lock). Pas de touches Impr. écran / Arrêt défil. / Pause. Affectation exacte de F5-F7 et Fn + Menu (Arrêt défil.) lues sur la photo officielle."
+  "notes": { "en": "By default, the F row sends media functions; Fn + F1…F12 sends F1-F12, Fn + Esc swaps them (Fn Lock). No Print Screen / Scroll Lock / Pause keys. Exact assignment of F5-F7 and Fn + Menu (Scroll Lock) read from the official photo.", "fr": "Par défaut, la rangée F envoie les fonctions multimédia ; Fn + F1…F12 envoie F1-F12, Fn + Échap inverse (Fn Lock). Pas de touches Impr. écran / Arrêt défil. / Pause. Affectation exacte de F5-F7 et Fn + Menu (Arrêt défil.) lues sur la photo officielle." }
 }

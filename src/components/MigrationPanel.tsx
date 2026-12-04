@@ -5,7 +5,8 @@ import type { KeyboardProfile, LayoutId } from '../types/keyboard';
 import { KEYBOARDS } from '../data/keyboards';
 import { getAction } from '../data/actions';
 import { keyLegend } from '../core/layouts';
-import { migrateShortcuts } from '../core/migration';
+import { migrateShortcuts, type MigrationResult } from '../core/migration';
+import { useI18n } from '../i18n/context';
 import { Button, Card, selectClass } from './ui';
 
 export function MigrationPanel({ profile, layout, config, onApply }: {
@@ -14,40 +15,47 @@ export function MigrationPanel({ profile, layout, config, onApply }: {
   config: RemapConfig;
   onApply: (config: RemapConfig) => void;
 }) {
+  const { t, tx, lang } = useI18n();
   const sources = KEYBOARDS.filter((k) => k.id !== profile.id && k.nativeShortcuts.length > 0);
   const [sourceId, setSourceId] = useState(sources[0]?.id ?? '');
-  const [message, setMessage] = useState<string | null>(null);
+  // The result is kept (not the text) so the summary follows language changes.
+  const [result, setResult] = useState<MigrationResult | null>(null);
   const source = sources.find((s) => s.id === sourceId) ?? sources[0];
 
   if (!source) {
     return null;
   }
 
+  const summary = (r: MigrationResult) => {
+    const m = t.migration;
+    const parts = [m.added(r.added)];
+    if (r.skippedNative) parts.push(m.skippedNative(r.skippedNative));
+    if (r.skippedUnsupported) parts.push(m.skippedUnsupported(r.skippedUnsupported));
+    if (r.skippedExisting) parts.push(m.skippedExisting(r.skippedExisting));
+    if (r.enabledFnTrigger) parts.push(m.enabledFnTrigger);
+    return parts.join(' · ') + '.';
+  };
+
   const apply = () => {
     const r = migrateShortcuts(config, source, profile);
     onApply(r.config);
-    const parts = [`${r.added} raccourci(s) importé(s)`];
-    if (r.skippedNative) parts.push(`${r.skippedNative} déjà natif(s)`);
-    if (r.skippedUnsupported) parts.push(`${r.skippedUnsupported} fonction(s) matérielle(s) non transposable(s)`);
-    if (r.skippedExisting) parts.push(`${r.skippedExisting} touche(s) déjà personnalisée(s), conservée(s)`);
-    if (r.enabledFnTrigger) parts.push('Verr. Maj définie comme touche Fn virtuelle');
-    setMessage(parts.join(' · ') + '.');
+    setResult(r);
   };
 
   return (
-    <Card title="Importer les raccourcis d'un autre clavier" icon={<Import size={16} />}>
+    <Card title={t.migration.title} icon={<Import size={16} />}>
       <div className="space-y-3 text-sm">
         <select
           className={`${selectClass} w-full`}
           value={source.id}
           onChange={(e) => {
             setSourceId(e.target.value);
-            setMessage(null);
+            setResult(null);
           }}
         >
           {sources.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.name}
+              {tx(s.name)}
             </option>
           ))}
         </select>
@@ -59,20 +67,20 @@ export function MigrationPanel({ profile, layout, config, onApply }: {
               <li key={`${s.layer}-${s.key}`} className="flex items-center gap-2 text-slate-300">
                 <span className="w-16 font-mono text-slate-500">
                   {s.layer === 'fn' ? 'Fn + ' : ''}
-                  {keyLegend(s.key, layout).main}
+                  {keyLegend(s.key, layout, lang).main}
                 </span>
                 <ArrowRight size={12} className="text-slate-600" />
                 <a.icon size={13} className="text-amber-300" />
-                <span className={a.nativeOnly ? 'text-slate-500 line-through' : ''}>{a.label}</span>
-                {a.nativeOnly && <span className="text-slate-500">matériel</span>}
+                <span className={a.nativeOnly ? 'text-slate-500 line-through' : ''}>{tx(a.label)}</span>
+                {a.nativeOnly && <span className="text-slate-500">{t.migration.hardware}</span>}
               </li>
             );
           })}
         </ul>
         <Button variant="primary" className="w-full" onClick={apply}>
-          Appliquer les raccourcis du {source.name} sur mon {profile.name}
+          {t.migration.apply(tx(source.name), tx(profile.name))}
         </Button>
-        {message && <p className="text-xs text-emerald-300">{message}</p>}
+        {result && <p className="text-xs text-emerald-300">{summary(result)}</p>}
       </div>
     </Card>
   );

@@ -34,9 +34,9 @@
     { "layer": "fn", "key": "Delete", "action": "sys.lock" }
   ],
   "sources": [
-    { "label": "Logitech : prise en main MX Keys Mini", "url": "https://support.logi.com/hc/en-us/articles/4409084730775-Getting-Started-MX-Keys-Mini" },
-    { "label": "Logitech : prise en main MX Keys Mini pour Mac", "url": "https://support.logi.com/hc/en-gb/articles/4409094450327-Getting-Started-MX-Keys-Mini-for-Mac" }
+    { "label": { "en": "Logitech: getting started with the MX Keys Mini", "fr": "Logitech : prise en main MX Keys Mini" }, "url": "https://support.logi.com/hc/en-us/articles/4409084730775-Getting-Started-MX-Keys-Mini" },
+    { "label": { "en": "Logitech: getting started with the MX Keys Mini for Mac", "fr": "Logitech : prise en main MX Keys Mini pour Mac" }, "url": "https://support.logi.com/hc/en-gb/articles/4409094450327-Getting-Started-MX-Keys-Mini-for-Mac" }
   ],
   "confidence": "medium",
-  "notes": "Par défaut, la rangée F envoie les fonctions multimédia ; Fn + F1…F12 envoie F1-F12, Fn + Échap inverse (Fn Lock). Pas de touches piste précédente/suivante. Fn + Inser et Fn + Suppr (verrouillage) sont lus sur les légendes, à vérifier."
+  "notes": { "en": "By default, the F row sends media functions; Fn + F1…F12 sends F1-F12, Fn + Esc swaps them (Fn Lock). No previous/next track keys. Fn + Insert and Fn + Delete (lock) are read from the legends and need checking.", "fr": "Par défaut, la rangée F envoie les fonctions multimédia ; Fn + F1…F12 envoie F1-F12, Fn + Échap inverse (Fn Lock). Pas de touches piste précédente/suivante. Fn + Inser et Fn + Suppr (verrouillage) sont lus sur les légendes, à vérifier." }
 }

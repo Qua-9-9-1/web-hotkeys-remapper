@@ -35,9 +35,9 @@
     { "layer": "base", "key": "AudioVolumeUp", "action": "media.volUp" }
   ],
   "sources": [
-    { "label": "Guide d'installation G913 / G915 TKL", "url": "https://www.logitech.com/assets/65920/3/g915-g913-tkl-qsg.pdf" },
-    { "label": "Page produit G915 TKL", "url": "https://logitechg.com/en-sa/products/gaming-keyboards/g915-tkl-wireless.html" }
+    { "label": { "en": "G913 / G915 TKL setup guide", "fr": "Guide d'installation G913 / G915 TKL" }, "url": "https://www.logitech.com/assets/65920/3/g915-g913-tkl-qsg.pdf" },
+    { "label": { "en": "G915 TKL product page", "fr": "Page produit G915 TKL" }, "url": "https://logitechg.com/en-sa/products/gaming-keyboards/g915-tkl-wireless.html" }
   ],
   "confidence": "high",
-  "notes": "Molette de volume représentée par Volume − / Volume +. Le mode jeu désactive Windows et Menu. Les effets lumineux intégrés s'obtiennent avec Luminosité + 1…0. Les touches Fn sont réglables dans G HUB."
+  "notes": { "en": "Volume roller shown as Volume − / Volume +. Game mode disables Windows and Menu. Onboard lighting effects: Brightness + 1…0. Fn keys can be configured in G HUB.", "fr": "Molette de volume représentée par Volume − / Volume +. Le mode jeu désactive Windows et Menu. Les effets lumineux intégrés s'obtiennent avec Luminosité + 1…0. Les touches Fn sont réglables dans G HUB." }
 }

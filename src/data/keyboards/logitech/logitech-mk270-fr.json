@@ -31,9 +31,9 @@
     { "layer": "base", "key": "LaunchApp2", "action": "sys.calculator" }
   ],
   "sources": [
-    { "label": "Page produit Logitech MK270", "url": "https://www.logitech.com/en-us/shop/p/mk270-wireless-keyboard-mouse" },
-    { "label": "Guide de démarrage MK270", "url": "https://www.logitech.com/assets/45924/wireless-combo-mk270-quick-start-guide.pdf" }
+    { "label": { "en": "Logitech MK270 product page", "fr": "Page produit Logitech MK270" }, "url": "https://www.logitech.com/en-us/shop/p/mk270-wireless-keyboard-mouse" },
+    { "label": { "en": "MK270 quick start guide", "fr": "Guide de démarrage MK270" }, "url": "https://www.logitech.com/assets/45924/wireless-combo-mk270-quick-start-guide.pdf" }
   ],
   "confidence": "medium",
-  "notes": "8 touches de raccourci au-dessus de F1-F8, ordre lu sur la photo officielle (d'anciennes révisions du K270 auraient Stop/Préc./Suiv.). Pas de touche Windows droite."
+  "notes": { "en": "8 shortcut keys above F1-F8, order read from the official photo (older K270 revisions reportedly have Stop/Prev/Next). No right Windows key.", "fr": "8 touches de raccourci au-dessus de F1-F8, ordre lu sur la photo officielle (d'anciennes révisions du K270 auraient Stop/Préc./Suiv.). Pas de touche Windows droite." }
 }

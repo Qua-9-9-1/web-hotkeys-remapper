@@ -127,16 +127,23 @@ export function exportConfigFile(config: RemapConfig): string {
   return JSON.stringify({ app: FILE_MARKER, version: 1, config }, null, 2);
 }
 
-/** Parses an exported file. Throws a user-facing message when the file is not one of ours. */
+/** Why an imported file was rejected (translated by the UI). */
+export class ConfigFileError extends Error {
+  constructor(readonly reason: 'invalidJson' | 'notOurs') {
+    super(reason);
+  }
+}
+
+/** Parses an exported file. Throws a `ConfigFileError` when the file is not one of ours. */
 export function importConfigFile(text: string, fallbackOs: TargetOs): RemapConfig {
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
-    throw new Error("Ce fichier n'est pas un JSON valide.");
+    throw new ConfigFileError('invalidJson');
   }
   if (!isRecord(data) || data.app !== FILE_MARKER || !isRecord(data.config)) {
-    throw new Error("Ce fichier n'est pas une configuration exportée par Keyboard Remapper.");
+    throw new ConfigFileError('notOurs');
   }
   return sanitizeConfig(data.config, fallbackOs);
 }

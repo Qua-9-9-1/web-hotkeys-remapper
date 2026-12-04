@@ -37,9 +37,9 @@
     { "layer": "fn", "key": "MetaLeft", "action": "hw.winLock" }
   ],
   "sources": [
-    { "label": "Keychron : combinaisons de touches K2", "url": "https://www.keychron.com/blogs/news/k2-key-combinations" },
-    { "label": "Manuel Keychron K2", "url": "https://www.keychron.com/pages/k2-keyboard-user-manual" }
+    { "label": { "en": "Keychron: K2 key combinations", "fr": "Keychron : combinaisons de touches K2" }, "url": "https://www.keychron.com/blogs/news/k2-key-combinations" },
+    { "label": { "en": "Keychron K2 manual", "fr": "Manuel Keychron K2" }, "url": "https://www.keychron.com/pages/k2-keyboard-user-manual" }
   ],
   "confidence": "high",
-  "notes": "Mode Windows (interrupteur latéral). Fn + X + L (maintenu 3-4 s) inverse F1-F12 et multimédia. Fn + F3/F4 (Mission Control / Launchpad) sont des fonctions macOS. Fn + Win maintenu 3 s = verrouillage Windows."
+  "notes": { "en": "Windows mode (side switch). Fn + X + L (held 3-4 s) swaps F1-F12 and media. Fn + F3/F4 (Mission Control / Launchpad) are macOS functions. Fn + Win held 3 s = Windows lock.", "fr": "Mode Windows (interrupteur latéral). Fn + X + L (maintenu 3-4 s) inverse F1-F12 et multimédia. Fn + F3/F4 (Mission Control / Launchpad) sont des fonctions macOS. Fn + Win maintenu 3 s = verrouillage Windows." }
 }

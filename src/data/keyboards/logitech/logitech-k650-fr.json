@@ -59,8 +59,8 @@
     { "layer": "fn", "key": "LangSwitchKey", "action": "key.insert" }
   ],
   "sources": [
-    { "label": "Logitech : prise en main Signature K650 (tableau des touches)", "url": "https://support.logi.com/hc/articles/5124495316631" }
+    { "label": { "en": "Logitech: getting started with the Signature K650 (key table)", "fr": "Logitech : prise en main Signature K650 (tableau des touches)" }, "url": "https://support.logi.com/hc/articles/5124495316631" }
   ],
   "confidence": "high",
-  "notes": "Par défaut, la rangée F envoie les fonctions ci-dessus ; Fn + F1…F12 envoie F1-F12, Fn + Échap inverse (Fn Lock). Le tableau officiel indique « luminosité − » pour F2 (probable coquille, l'icône est « + »). F4 (« App Switch ») n'est pas documenté précisément."
+  "notes": { "en": "By default, the F row sends the functions above; Fn + F1…F12 sends F1-F12, Fn + Esc swaps them (Fn Lock). The official table says “brightness −” for F2 (probably a typo, the icon is “+”). F4 (“App Switch”) is not precisely documented.", "fr": "Par défaut, la rangée F envoie les fonctions ci-dessus ; Fn + F1…F12 envoie F1-F12, Fn + Échap inverse (Fn Lock). Le tableau officiel indique « luminosité − » pour F2 (probable coquille, l'icône est « + »). F4 (« App Switch ») n'est pas documenté précisément." }
 }
